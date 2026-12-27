@@ -34,7 +34,7 @@ body {
     @apply block h-px w-8 bg-brand;
   }
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[3px] px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-[3px] px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,opacity] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
   }
   .btn-primary {
     @apply btn bg-brand text-ink hover:bg-silver-100 hover:text-ink;
@@ -119,4 +119,10 @@ body {
     break-after: auto;
     page-break-after: auto;
   }
+}
+
+/* Room for descenders and commas inside SplitText's line masks */
+.split-line {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }

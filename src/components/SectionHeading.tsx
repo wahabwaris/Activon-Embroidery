@@ -23,9 +23,8 @@ export default function SectionHeading({
           <p className={`eyebrow ${center ? "justify-center" : ""} ${light ? "!text-brand-700" : ""}`}>{eyebrow}</p>
         </Reveal>
       )}
-      <Reveal delay={0.05}>
-        <Tag className={`h-display mt-4 text-4xl md:text-5xl ${light ? "text-ink" : "text-white"}`}>{title}</Tag>
-      </Reveal>
+      {/* Words are revealed by GSAP SplitText (see PageMotion). */}
+      <Tag data-split className={`h-display mt-4 text-4xl md:text-5xl ${light ? "text-ink" : "text-white"}`}>{title}</Tag>
       {text && (
         <Reveal delay={0.1}>
           <p className={`mt-5 text-base leading-relaxed md:text-lg ${light ? "text-silver-700" : "text-silver-300"}`}>{text}</p>

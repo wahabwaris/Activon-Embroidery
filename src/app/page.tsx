@@ -8,8 +8,10 @@ import SectionHeading from "@/components/SectionHeading";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
+import Marquee from "@/components/anim/Marquee";
+import StitchScene from "@/components/anim/StitchScene";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { BackingOptions, CheckList, CtaBanner, Marquee, ProcessSteps, ProductCards, Testimonials, WhyChoose } from "@/components/sections";
+import { BackingOptions, CheckList, CtaBanner, ProductCards, Testimonials, WhyChoose } from "@/components/sections";
 import { pageMetadata, faqJsonLd } from "@/lib/seo";
 import { seoKeywords } from "@/lib/catalog";
 import { media, slides } from "@/lib/media";
@@ -169,7 +171,7 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <Stagger className="mt-14 grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger draw className="mt-14 grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
             {industries.map((ind) => (
               <StaggerItem key={ind.name} className="group bg-[#f4f4f2] p-7 transition-colors duration-500 hover:bg-white">
                 <ind.icon className="h-7 w-7 text-brand-700 transition-transform duration-500 group-hover:-translate-y-1" />
@@ -191,14 +193,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section border-t border-white/10 bg-ink-900">
-        <div className="container">
-          <SectionHeading eyebrow="How It Works" title="Your design. Your requirements. Our craft." text="A clear, seven-step process from your artwork to patches delivered at your door." />
-          <div className="mt-16">
-            <ProcessSteps />
-          </div>
-        </div>
+      {/* Process – pinned scroll scene */}
+      <section className="border-t border-white/10 bg-ink-900">
+        <StitchScene
+          heading={<SectionHeading eyebrow="How It Works" title="Your design. Your requirements. Our craft." />}
+        />
       </section>
 
       {/* Global / export */}

@@ -61,7 +61,7 @@ export default function Oem() {
       <section className="section border-t border-white/10 bg-ink-900">
         <div className="container">
           <SectionHeading eyebrow="Who We Serve" title="Built for B2B partners" />
-          <Stagger className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
+          <Stagger draw className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
             {audiences.map((a) => (
               <StaggerItem key={a.title}>
                 <div className="card flex h-full flex-col items-center p-6 text-center transition hover:border-brand/40">

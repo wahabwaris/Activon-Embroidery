@@ -55,7 +55,8 @@ export default function PhotoSlideshow({
   }, [visible, reduce, photos.length, interval]);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden bg-ink-700 ${className}`} role="group" aria-roledescription="slideshow" aria-label={caption || photos[index]?.alt}>
+    <div ref={ref} data-img={className.includes("!absolute") ? "bg" : "reveal"} className={`relative overflow-hidden bg-ink-700 ${className}`} role="group" aria-roledescription="slideshow" aria-label={caption || photos[index]?.alt}>
+      <div data-img-inner className="absolute inset-0">
       {photos.map((ph, i) => {
         const active = i === index;
         return (
@@ -81,6 +82,7 @@ export default function PhotoSlideshow({
           </div>
         );
       })}
+      </div>
       {caption && (
         <p className="absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-ink/90 to-transparent px-5 pb-4 pt-12 text-xs font-semibold uppercase tracking-[0.18em] text-white">
           {caption}

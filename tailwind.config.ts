@@ -43,11 +43,9 @@ const config: Config = {
         "metal": "linear-gradient(135deg,#f5f5f3 0%,#c5c5c5 50%,#e4e4e1 100%)",
       },
       keyframes: {
-        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         shine: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } },
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
         shine: "shine 6s linear infinite",
       },
     },

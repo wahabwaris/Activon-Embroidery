@@ -50,7 +50,7 @@ export default function CustomManufacturing() {
       <section className="section border-t border-white/10 bg-ink-900">
         <div className="container">
           <SectionHeading eyebrow="Capabilities" title="Everything you can customize" />
-          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger draw className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {caps.map((c) => (
               <StaggerItem key={c.title}>
                 <div className="card h-full p-7 transition hover:-translate-y-1 hover:border-white/25">

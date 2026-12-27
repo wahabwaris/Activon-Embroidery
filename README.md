@@ -92,6 +92,21 @@ App Password, and put it in `SMTP_PASS`. Without SMTP the form still works and s
   http://localhost:3000/catalogue/, press **Print**, choose **Save as PDF**, paper **A4**, margins
   **None**, enable **Background graphics**, and save over the file above.
 
+## Animations (GSAP + Framer Motion)
+
+The two libraries never animate the same element:
+
+- **Framer Motion** – fades on wrappers, page-change curtain (`components/anim/PageCurtain.tsx`), card tilt,
+  menus, FAQ, gallery, WhatsApp popup.
+- **GSAP** – everything tied to scrolling. Setup in `src/lib/gsap.ts`.
+  - `components/anim/StitchScene.tsx` – homepage scene: a patch goes from sketch to packed order through the 7 steps.
+    Scroll length is the `3.6` in `end:` (screens of scrolling).
+  - `components/anim/PageMotion.tsx` – site-wide effects, switched on with data attributes: `data-split` (headings),
+    `data-img` (photos), `data-draw` (icons), `data-stitch` (seams), `data-rows` (tables); plus magnetic gold buttons.
+  - `Marquee.tsx`, `FooterWordmark.tsx`, and the scroll-away effect in `Hero.tsx`.
+
+Visitors who ask their device for reduced motion get a static site. `/catalogue/` is left static so it prints complete.
+
 ## Photo slideshows
 
 Featured photos cross-fade to the next image every **1 second** (`SLIDE_INTERVAL_MS` in

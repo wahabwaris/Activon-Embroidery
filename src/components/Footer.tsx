@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import Logo from "./Logo";
+import FooterWordmark from "./anim/FooterWordmark";
 import SocialIcons, { WhatsAppIcon } from "./SocialIcons";
 import { site, whatsappLink } from "@/lib/site";
 import { activeProducts } from "@/lib/catalog";
@@ -88,9 +89,7 @@ export default function Footer() {
           <p>Custom Embroidered · Sublimation · Woven Patches — Iron-On, Sew-On &amp; Velcro Backing</p>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden whitespace-nowrap pb-2 text-center font-display text-[18vw] uppercase leading-none text-white/[0.03]">
-        Activon
-      </div>
+      <FooterWordmark />
     </footer>
   );
 }

@@ -6,20 +6,14 @@ import {
   Boxes,
   Check,
   Factory,
-  FileCheck,
   Flame,
   Globe,
   Grip,
   Headphones,
   Layers,
-  Package,
   Palette,
-  Ruler,
   Scissors,
-  Shapes,
-  ShieldCheck,
   Tag,
-  Upload,
 } from "lucide-react";
 import PatchArt from "./PatchArt";
 import Photo from "./Photo";
@@ -29,6 +23,7 @@ import { activeProducts, backings, type BackingKey } from "@/lib/catalog";
 import { testimonials } from "@/lib/testimonials";
 import { site } from "@/lib/site";
 import { media, slides } from "@/lib/media";
+import { processSteps } from "@/lib/process";
 
 /* ---------- Product category cards ---------- */
 export function ProductCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
@@ -81,7 +76,7 @@ const backingIcon: Record<BackingKey, typeof Flame> = { "iron-on": Flame, "sew-o
 
 export function BackingOptions({ detailed = false, productName }: { detailed?: boolean; productName?: string }) {
   return (
-    <Stagger className="grid gap-5 md:grid-cols-3">
+    <Stagger draw className="grid gap-5 md:grid-cols-3">
       {backings.map((b) => {
         const Icon = backingIcon[b.key];
         return (
@@ -117,7 +112,7 @@ const reasons = [
 
 export function WhyChoose() {
   return (
-    <Stagger className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+    <Stagger draw className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
       {reasons.map((r) => (
         <StaggerItem key={r.title} className="group bg-ink-800 p-7 transition-colors duration-500 hover:bg-ink-700">
           <r.icon className="h-7 w-7 text-brand-400 transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110" />
@@ -130,20 +125,10 @@ export function WhyChoose() {
 }
 
 /* ---------- Customization process ---------- */
-export const processSteps = [
-  { icon: Upload, title: "Share Your Design", text: "Send your logo, sketch or artwork in JPG, PNG, PDF, AI, EPS or SVG." },
-  { icon: Layers, title: "Select Patch Type", text: "Embroidered, sublimation or woven – we advise on the best fit." },
-  { icon: Ruler, title: "Choose Size, Shape & Backing", text: "Dimensions, outline, border and iron-on, sew-on or Velcro backing." },
-  { icon: FileCheck, title: "Review Quotation & Artwork", text: "Receive your quotation and digital artwork proof for approval." },
-  { icon: Factory, title: "Production", text: "Your patches are produced to the approved specification." },
-  { icon: ShieldCheck, title: "Quality Inspection", text: "Patches are checked for colour, stitching, edges and backing." },
-  { icon: Package, title: "Packaging & Shipping", text: "Packed to your requirements and shipped to your address." },
-];
-
 export function ProcessSteps() {
   return (
-    <div className="relative">
-    <div aria-hidden className="stitch-line absolute left-0 right-0 top-8 hidden h-[2px] opacity-40 lg:block" />
+    <div className="relative" data-draw>
+    <div aria-hidden data-stitch className="stitch-line absolute left-0 right-0 top-8 hidden h-[2px] opacity-40 lg:block" />
     <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-7 lg:gap-3">
       {processSteps.map((s, i) => (
         <Reveal as="li" key={s.title} delay={i * 0.08} className="relative">
@@ -183,7 +168,7 @@ export function CtaBanner({
             <div className="absolute inset-0 -z-10 bg-ink/80" />
             <div className="absolute inset-x-0 top-0 -z-10 h-1 bg-brand" />
             <div className="relative">
-              <h2 className="h-display mx-auto max-w-4xl text-4xl text-white md:text-6xl">{title}</h2>
+              <h2 data-split className="h-display mx-auto max-w-4xl text-4xl text-white md:text-6xl">{title}</h2>
               <p className="mx-auto mt-6 max-w-2xl text-silver-200 md:text-lg">{text}</p>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
                 <Link href={primary.href} className="btn-primary">
@@ -243,7 +228,7 @@ export function Testimonials() {
 export function CheckList({ items, cols = 2 }: { items: string[]; cols?: 1 | 2 | 3 }) {
   const c = cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : cols === 2 ? "sm:grid-cols-2" : "";
   return (
-    <ul className={`grid gap-3 ${c}`}>
+    <ul data-draw className={`grid gap-3 ${c}`}>
       {items.map((t) => (
         <li key={t} className="flex items-start gap-3 text-silver-200">
           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-400">
@@ -253,23 +238,6 @@ export function CheckList({ items, cols = 2 }: { items: string[]; cols?: 1 | 2 |
         </li>
       ))}
     </ul>
-  );
-}
-
-/* ---------- Keyword marquee ---------- */
-export function Marquee({ items }: { items: string[] }) {
-  const row = [...items, ...items];
-  return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-ink-800 py-5" aria-hidden>
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-xl uppercase tracking-wider text-silver-500">
-            {t}
-            <Shapes className="h-4 w-4 text-brand" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 

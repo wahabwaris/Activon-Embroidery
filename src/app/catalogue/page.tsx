@@ -8,7 +8,7 @@ import { LogoImage } from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import Sheet, { SheetTitle, Spec } from "@/components/catalogue/Sheet";
 import PrintButton from "@/components/catalogue/PrintButton";
-import { processSteps } from "@/components/sections";
+import { processSteps } from "@/lib/process";
 import { activeProducts, backings, getProduct, shapes, type Product } from "@/lib/catalog";
 import { media, type Photo as PhotoT } from "@/lib/media";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";

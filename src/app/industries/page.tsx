@@ -37,7 +37,7 @@ export default function Industries() {
       <section className="section section-light">
         <div className="container">
           <SectionHeading light eyebrow="Who We Serve" title="Industries & recommended options" />
-          <Stagger className="mt-12 grid gap-5 md:grid-cols-2">
+          <Stagger draw className="mt-12 grid gap-5 md:grid-cols-2">
             {industries.map((ind) => (
               <StaggerItem key={ind.name}>
                 <article className="group flex h-full gap-5 rounded-xl border border-ink/10 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl">

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, Globe, Layers, PackageCheck, Tag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { WordsReveal } from "./motion";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { media } from "@/lib/media";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -14,10 +15,20 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(false);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  // Scrolling away: the footage pushes in while the frame closes and the copy lifts off.
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap
+          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "bottom top", scrub: true } })
+          .to("[data-hero-media]", { yPercent: 14, scale: 1.12 }, 0)
+          .to("[data-hero-frame]", { clipPath: "inset(0% 5% 9% 5%)" }, 0)
+          .to("[data-hero-copy]", { yPercent: -14, autoAlpha: 0, duration: 0.4 }, 0);
+      });
+    },
+    { scope: sectionRef }
+  );
 
   useEffect(() => {
     const v = videoRef.current;
@@ -40,7 +51,8 @@ export default function Hero() {
   return (
     <section ref={sectionRef} className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink pb-14 pt-32 md:items-center md:pb-20">
       {/* Background video + fallback poster */}
-      <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y: videoY }}>
+      <div data-hero-frame className="absolute inset-0 -z-20 overflow-hidden" style={{ clipPath: "inset(0% 0% 0% 0%)" }}>
+      <div data-hero-media className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={media.heroPoster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <video
@@ -57,14 +69,15 @@ export default function Hero() {
           <source src={media.heroVideo.sd} type="video/mp4" media="(max-width: 767px)" />
           <source src={media.heroVideo.hd} type="video/mp4" />
         </video>
-      </motion.div>
+      </div>
+      </div>
       {/* Readability overlays */}
       {/* Cinematic overlay: dark behind the text column, clear over the machines. */}
       <div className="absolute inset-0 -z-10 bg-ink/60 lg:bg-ink/15" />
       <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/90 via-ink/45 to-transparent lg:block" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
 
-      <motion.div className="container relative" style={reduce ? undefined : { y: contentY, opacity: fade }}>
+      <div data-hero-copy className="container relative">
         <div className="max-w-3xl">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -132,7 +145,7 @@ export default function Hero() {
             </li>
           ))}
         </motion.ul>
-      </motion.div>
+      </div>
 
       <a href="#about" aria-label="Scroll to content" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-silver-300 transition hover:text-white lg:block">
         <motion.span className="block" animate={reduce ? undefined : { y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>

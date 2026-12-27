@@ -64,7 +64,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <SectionHeading eyebrow="What We Do" title="Services built around your brand" />
-          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger draw className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((p) => (
               <StaggerItem key={p.title}>
                 <div className="card h-full p-7">

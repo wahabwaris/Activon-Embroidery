@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -42,11 +42,13 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
 
-export function Stagger({ children, className }: { children: ReactNode; className?: string }) {
+/** `draw`: line icons inside also draw themselves (GSAP, see PageMotion). */
+export function Stagger({ children, className, draw }: { children: ReactNode; className?: string; draw?: boolean }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
+      data-draw={draw || undefined}
       variants={container}
       initial={reduce ? false : "hidden"}
       whileInView="show"
@@ -119,16 +121,39 @@ export function WordsReveal({ text, className }: { text: string; className?: str
   );
 }
 
+/** Card that tilts towards the cursor with a soft gold sheen under it (mouse only). */
 export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion();
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const spring = { stiffness: 220, damping: 22 };
+  const rotateX = useSpring(useTransform(py, [0, 1], [7, -7]), spring);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-7, 7]), spring);
+  const gx = useTransform(px, (v) => v * 100);
+  const gy = useTransform(py, (v) => v * 100);
+  const sheen = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgba(212,175,114,0.16), transparent 65%)`;
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  };
+  const reset = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
   return (
     <motion.div
-      className={className}
-      whileHover={reduce ? undefined : { y: -8, rotateX: 4, rotateY: -4 }}
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      style={{ transformPerspective: 900 }}
+      className={`group/tilt relative ${className || ""}`}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      whileHover={reduce ? undefined : { y: -6 }}
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
     >
       {children}
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100" style={{ background: sheen }} />
     </motion.div>
   );
 }
