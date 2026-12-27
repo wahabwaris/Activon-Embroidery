@@ -21,9 +21,9 @@ export const metadata: Metadata = pageMetadata({
 const services = [
   { icon: Factory, title: "Custom Patch Manufacturing", text: "Embroidered, sublimation and woven patches made to your design, size, shape, colours, border and backing.", href: "/custom-patch-manufacturing/", photo: media.production.lineAlt },
   { icon: Handshake, title: "OEM & Private Label", text: "Patches produced for your brand, with your packaging requirements, for resale or your own products.", href: "/oem-private-label/", photo: media.bulk.two },
-  { icon: PenTool, title: "Artwork & Digitizing", text: "Your logo or sketch prepared for production, with a digital proof for approval before stitching begins.", href: "/get-a-quote/", photo: media.detail.starLaurel },
+  { icon: PenTool, title: "Artwork & Digitizing", text: "Your logo or sketch prepared for production, with a digital proof for approval before stitching begins.", href: "/get-a-quote/", photo: media.patch.rectlogo },
   { icon: Boxes, title: "Wholesale & Bulk Production", text: "Volume production and repeat orders for distributors, uniform suppliers and brands.", href: "/get-a-quote/", photo: media.bulk.three },
-  { icon: Package, title: "Quality Inspection & Packing", text: "Patches checked for colour, stitching, edges and backing, then packed to your requirements.", href: "/custom-patch-manufacturing/", photo: media.detail.merrowed },
+  { icon: Package, title: "Quality Inspection & Packing", text: "Patches checked for colour, stitching, edges and backing, then packed to your requirements.", href: "/custom-patch-manufacturing/", photo: media.close.satin },
   { icon: Plane, title: "International Shipping", text: "Orders shipped worldwide – shipping method and cost confirmed in your quotation.", href: "/global-presence/", photo: media.bulk.one },
 ];
 

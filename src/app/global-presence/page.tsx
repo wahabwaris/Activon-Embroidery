@@ -3,14 +3,13 @@ import PhotoSlideshow from "@/components/PhotoSlideshow";
 import Link from "next/link";
 import { ArrowRight, Clock, FileCheck, Globe, Mail, MessageSquare, Package, Plane, Receipt } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import Photo from "@/components/Photo";
 import SectionHeading from "@/components/SectionHeading";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { CtaBanner } from "@/components/sections";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
-import { media, slides } from "@/lib/media";
+import { slides } from "@/lib/media";
 
 export const metadata: Metadata = pageMetadata({
   title: "Global Presence – Custom Patches Shipped Worldwide",

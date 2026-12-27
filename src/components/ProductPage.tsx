@@ -1,15 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import PhotoSlideshow from "./PhotoSlideshow";
 import { ArrowRight } from "lucide-react";
 import PageHero from "./PageHero";
-import PatchArt from "./PatchArt";
 import Photo from "./Photo";
-import { media, slides } from "@/lib/media";
+import { media, shapeImage, slides } from "@/lib/media";
 import SectionHeading from "./SectionHeading";
 import QuoteForm from "./QuoteForm";
 import Faq from "./Faq";
 import JsonLd from "./JsonLd";
-import { Float, Reveal, Stagger, StaggerItem } from "./motion";
+import { Reveal, Stagger, StaggerItem } from "./motion";
 import { BackingOptions, CheckList, CtaBanner, Hashtags } from "./sections";
 import { activeProducts, getProduct, shapes, type ProductKey } from "@/lib/catalog";
 import { faqJsonLd } from "@/lib/seo";
@@ -52,20 +52,14 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
           { name: p.name, path },
         ]}
         aside={
-          p.photo ? (
-            <Reveal>
-              <div className="relative mx-auto max-w-md pb-10 pl-10">
-                <PhotoSlideshow photos={slides.production} className="aspect-[4/5] rounded-xl" sizes="(max-width:1024px) 90vw, 35vw" priority position="50% 60%" />
-                <div className="absolute bottom-0 left-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
-                  <PhotoSlideshow photos={slides.details} className="aspect-square" sizes="20vw" />
-                </div>
+          <Reveal>
+            <div className="relative mx-auto max-w-md pb-10 pl-10">
+              <PhotoSlideshow photos={p.key === "embroidered" ? slides.production : [...p.photos].reverse()} className="aspect-[4/5] rounded-xl" sizes="(max-width:1024px) 90vw, 35vw" priority />
+              <div className="absolute bottom-0 left-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
+                <PhotoSlideshow photos={p.photos} className="aspect-square" sizes="20vw" />
               </div>
-            </Reveal>
-          ) : (
-          <Float parallax={40} className="mx-auto w-full max-w-[420px]">
-            <PatchArt type={p.key} shape={p.key === "woven" ? "rounded" : p.key === "sublimation" ? "shield" : "circle"} palette={p.art.palette} subtitle={p.name.split(" ")[0].toUpperCase()} className="w-full" ariaLabel={`Illustration of a custom ${p.singular.toLowerCase()}`} />
-          </Float>
-          )
+            </div>
+          </Reveal>
         }
       >
         <a href="#customize" className="btn-primary">
@@ -88,17 +82,15 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
         </div>
       </section>
 
-      {p.key === "embroidered" && (
-        <section className="pt-20 md:pt-28">
-          <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
-            {[media.detail.rays, media.detail.merrowed, media.detail.checker, media.detail.stripes].map((ph, i) => (
-              <Reveal key={ph.src} delay={i * 0.08}>
-                <Photo photo={ph} className="aspect-square rounded-xl" sizes="(max-width:768px) 50vw, 25vw" />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+      <section className="pt-20 md:pt-28">
+        <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
+          {[...p.photos, media.backing["iron-on"], media.backing.velcro].slice(0, 4).map((ph, i) => (
+            <Reveal key={ph.src} delay={i * 0.08}>
+              <Photo photo={ph} className="aspect-square rounded-xl" sizes="(max-width:768px) 50vw, 25vw" />
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       {/* Design customization */}
       <section className="section">
@@ -126,7 +118,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
             {shapes.map((s) => (
               <StaggerItem key={s.key}>
                 <div className="group card flex flex-col items-center p-5 transition hover:border-brand/40">
-                  <PatchArt type={p.key} shape={s.key} palette={p.art.palette} title={p.art.label} subtitle={s.name.toUpperCase()} className="w-full transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" ariaLabel={`${s.name} ${p.singular.toLowerCase()}`} />
+                  <Image src={shapeImage(p.key, s.key)} alt={`${s.name} ${p.singular.toLowerCase()}`} width={480} height={480} sizes="(max-width:640px) 45vw, 180px" className="w-full transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" />
                   <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-silver-300">{s.name}</p>
                 </div>
               </StaggerItem>
@@ -229,7 +221,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
             {others.map((o) => (
               <Reveal key={o.key}>
                 <Link href={`/${o.slug}/`} className="group card flex items-center gap-4 p-5 transition hover:border-brand/40 sm:gap-6 sm:p-6">
-                  <PatchArt type={o.key} shape="circle" palette={o.art.palette} subtitle={o.name.split(" ")[0].toUpperCase()} className="h-16 w-16 shrink-0 transition-transform duration-500 group-hover:rotate-12 sm:h-24 sm:w-24" ariaLabel={o.name} />
+                  <Image src={shapeImage(o.key, "circle")} alt={o.name} width={480} height={480} sizes="96px" className="h-16 w-16 shrink-0 transition-transform duration-500 group-hover:rotate-12 sm:h-24 sm:w-24" />
                   <div className="min-w-0">
                     <h3 className="font-display text-xl uppercase text-white sm:text-2xl">{o.name}</h3>
                     <p className="mt-1 text-sm text-silver-300">{o.cardText}</p>

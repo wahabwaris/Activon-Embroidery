@@ -57,7 +57,7 @@ export default function Home() {
               <div className="relative mx-auto max-w-lg pb-16 pr-10 sm:pr-24">
                 <PhotoSlideshow photos={slides.production} className="aspect-[4/5] rounded-xl" sizes="(max-width:1024px) 90vw, 40vw" position="50% 60%" />
                 <div className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
-                  <PhotoSlideshow photos={slides.details} start={2} className="aspect-square" sizes="25vw" />
+                  <PhotoSlideshow photos={slides.patches} start={2} className="aspect-square" sizes="25vw" />
                 </div>
                 <div className="absolute -left-3 top-8 rounded-lg border border-white/10 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur sm:-left-6">
                   <p className="font-display text-3xl text-white">3 + 3</p>
@@ -134,7 +134,7 @@ export default function Home() {
               <PhotoSlideshow photos={slides.machines} start={1} className="aspect-square rounded-xl" sizes="(max-width:1024px) 50vw, 30vw" position="50% 35%" caption="Needle bars & tensioners" />
             </Reveal>
             <Reveal delay={0.2}>
-              <PhotoSlideshow photos={slides.details} start={1} className="aspect-square rounded-xl" sizes="(max-width:1024px) 50vw, 30vw" caption="Finished stitch detail" />
+              <PhotoSlideshow photos={slides.embroidered} start={1} className="aspect-square rounded-xl" sizes="(max-width:1024px) 50vw, 30vw" caption="Finished stitch detail" />
             </Reveal>
           </div>
         </div>
@@ -247,8 +247,8 @@ export default function Home() {
           <Reveal>
             <div className="grid grid-cols-5 gap-4">
               <PhotoSlideshow photos={slides.bulk} className="col-span-5 aspect-[16/7] rounded-xl" sizes="(max-width:1024px) 90vw, 45vw" />
-              <Photo photo={media.detail.stripes} className="col-span-2 aspect-square rounded-xl" sizes="20vw" />
-              <Photo photo={media.detail.anchor} className="col-span-3 aspect-[3/2] rounded-xl" sizes="25vw" />
+              <Photo photo={media.patch.shield} className="col-span-2 aspect-square rounded-xl" sizes="20vw" />
+              <Photo photo={media.patch.wovenlabel} className="col-span-3 aspect-[3/2] rounded-xl" sizes="25vw" />
             </div>
           </Reveal>
         </div>

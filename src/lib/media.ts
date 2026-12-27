@@ -1,11 +1,15 @@
 /**
- * Real photography & video from Activon Embroidery.
- * Detail shots are tight crops of finished patches (stitching, borders, twill);
- * production stills come from the factory-floor video.
+ * Site imagery.
+ * - `production`, `heroVideo`: real footage from the factory floor.
+ * - `patch`, `close`, `bulk`, `backing`: digital mockups of original designs, rendered thread by
+ *   thread. Swap in photographs of your own (or customer-approved) patches whenever you have them.
  */
 export type Photo = { src: string; alt: string; w: number; h: number };
 
 const p = (name: string, alt: string, w: number, h: number): Photo => ({ src: `/media/photos/${name}.webp`, alt, w, h });
+
+const patch = (name: string, what: string) => p(`patch-${name}`, `Custom ${what}`, 1500, 1200);
+const close = (name: string, what: string) => p(`close-${name}`, `Close-up of ${what} on a custom patch`, 1400, 1120);
 
 export const media = {
   /** 1080p for tablets/desktops, 720p for phones. */
@@ -21,30 +25,52 @@ export const media = {
     hoop: p("production-f15", "Embroidery head with active needle bar over a framed patch", 788, 1400),
   },
 
-  detail: {
-    merrowed: p("detail-merrowed-border", "Close-up of a merrowed border finished around a black twill embroidered patch", 440, 400),
-    maple: p("detail-maple-twill", "Detail of satin-stitch embroidery and white border on red twill", 240, 225),
-    starLaurel: p("detail-star-laurel", "Fine embroidery detail of a star and laurel wreath stitched on orange twill", 370, 290),
-    rays: p("detail-satin-rays", "Precise satin-stitch lines in lavender thread on a black embroidered patch", 490, 400),
-    checker: p("detail-checker-fill", "Dense fill stitching in yellow and black thread on an embroidered patch", 290, 260),
-    anchor: p("detail-anchor", "Embroidered anchor motif with dense fill stitching on white twill", 290, 290),
-    stripes: p("detail-stripes-border", "Red and black fill stitching with a yellow merrowed border on a large embroidered patch", 490, 430),
-    tricolor: p("detail-tricolor-band", "Green, white and red satin-stitch band on an embroidered shield patch", 910, 170),
+  patch: {
+    activon: patch("activon", "round embroidered patch in black and gold with a leaf motif"),
+    mountain: patch("mountain", "round embroidered patch with a mountain sunset scene"),
+    shield: patch("shield", "embroidered team shield patch with a gold star and stripes"),
+    anchor: patch("anchor", "round embroidered patch with a navy anchor and gold rope"),
+    hexbolt: patch("hexbolt", "hexagon embroidered patch with a gold lightning bolt"),
+    rectlogo: patch("rectlogo", "rounded rectangle embroidered patch with raised satin lettering"),
+    sunset: patch("sunset", "round sublimation patch with a full-colour sunset gradient"),
+    sportsub: patch("sportsub", "sublimation team shield patch with gradients and number print"),
+    wovenlabel: patch("wovenlabel", "woven brand label patch with fine small lettering"),
+    wovencrest: patch("wovencrest", "round woven badge with fine line detail"),
+  },
+
+  close: {
+    satin: close("satin-gold", "gold satin stitching and a merrowed border"),
+    star: close("star", "a raised gold satin-stitch star"),
+    fill: close("fill-stitch", "layered fill stitching"),
+    lettering: close("lettering", "raised embroidered lettering"),
+    woven: close("woven-text", "fine woven lettering"),
+    sublimation: close("sublimation", "full-colour sublimation print on fabric"),
   },
 
   bulk: {
-    one: p("bulk-patches-1", "Assorted finished embroidered patches from bulk production orders", 1200, 430),
-    two: p("bulk-patches-2", "Stacks of finished custom embroidered patches ready for packing", 1200, 470),
-    three: p("bulk-patches-3", "Large batch of finished embroidered patches in many colours", 1200, 520),
+    one: p("bulk-stack-1", "Rows of matching custom patches from one bulk order", 2000, 1200),
+    two: p("bulk-stack-2", "Large mixed spread of custom embroidered, woven and sublimation patches", 2000, 1200),
+    three: p("bulk-stack-3", "Stacks of finished custom patches sorted by design", 2000, 1200),
+  },
+
+  backing: {
+    "iron-on": p("backing-iron-on", "Front of a custom patch beside its glossy iron-on backing", 1500, 1200),
+    "sew-on": p("backing-sew-on", "Front of a custom patch beside its plain sew-on back", 1500, 1200),
+    velcro: p("backing-velcro", "Front of a custom patch beside its black Velcro hook backing", 1500, 1200),
   },
 };
+
+/** Transparent patch picture for any type + shape, e.g. shapeImage("woven", "hexagon"). */
+export const shapeImage = (type: string, shape: string) => `/media/shapes/${type}-${shape}.webp`;
 
 /** Ordered photo sets used by slideshows (one image after another). */
 export const slides = {
   production: [media.production.head, media.production.headAlt, media.production.hoop, media.production.lineAlt, media.production.line, media.production.lineWide],
   line: [media.production.line, media.production.lineWide, media.production.lineAlt],
   machines: [media.production.headAlt, media.production.hoop, media.production.head],
-  details: [media.detail.starLaurel, media.detail.rays, media.detail.merrowed, media.detail.stripes, media.detail.checker, media.detail.anchor, media.detail.maple],
+  embroidered: [media.patch.activon, media.close.star, media.patch.mountain, media.patch.shield, media.close.satin, media.patch.anchor, media.patch.rectlogo, media.close.fill, media.patch.hexbolt],
+  sublimation: [media.patch.sunset, media.patch.sportsub, media.close.sublimation],
+  woven: [media.patch.wovenlabel, media.patch.wovencrest, media.close.woven],
+  patches: [media.patch.mountain, media.patch.wovencrest, media.patch.sunset, media.patch.shield, media.patch.activon, media.patch.sportsub, media.patch.wovenlabel],
   bulk: [media.bulk.two, media.bulk.three, media.bulk.one],
-  mixed: [media.production.head, media.detail.starLaurel, media.bulk.three, media.detail.rays, media.production.line, media.detail.merrowed],
 };

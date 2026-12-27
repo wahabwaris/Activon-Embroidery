@@ -24,6 +24,7 @@ export default function GalleryPage() {
       <section className="pb-24">
         <div className="container">
           <Gallery />
+          <p className="mt-8 text-xs text-silver-500">Patch pictures are digital mockups of sample designs. Machine pictures were taken on the production floor.</p>
         </div>
       </section>
       <CtaBanner />

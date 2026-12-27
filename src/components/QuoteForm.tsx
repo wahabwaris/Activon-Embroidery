@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, FileUp, Loader2, X } from "lucide-react";
-import { createContext, useContext, useMemo, useRef, useState } from "react";
-import PatchArt from "./PatchArt";
+import { createContext, useContext, useRef, useState } from "react";
+import Image from "next/image";
+import { shapeImage } from "@/lib/media";
 import { getProduct, type ProductKey, type ShapeKey } from "@/lib/catalog";
 import { countries } from "@/lib/countries";
 import {
@@ -76,7 +77,6 @@ export default function QuoteForm({ defaultProduct, lockProduct, defaults, id = 
 
   const previewShape = (data.shape || "circle") as ShapeKey;
   const previewType = (data.product || "embroidered") as ProductKey;
-  const palette = useMemo(() => getProduct(previewType).art.palette, [previewType]);
 
   function pickFile(f: File | null) {
     if (!f) return setFile(null);
@@ -171,7 +171,7 @@ export default function QuoteForm({ defaultProduct, lockProduct, defaults, id = 
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="relative h-full w-full"
               >
-                <PatchArt type={previewType} shape={previewShape} palette={palette} subtitle={previewType.toUpperCase()} className="h-full w-full" />
+                <Image src={shapeImage(previewType, previewShape)} alt="Preview of your patch type and shape" width={480} height={480} sizes="280px" className="h-full w-full" />
               </motion.div>
             </AnimatePresence>
           </div>

@@ -4,12 +4,10 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import PatchArt from "./PatchArt";
 import { galleryFilters, galleryItems, type GalleryFilter, type GalleryItem } from "@/lib/gallery";
 
-function Visual({ item, className, large }: { item: GalleryItem; className?: string; large?: boolean }) {
-  if (item.src) return <Image src={item.src} alt={item.alt} fill sizes={large ? "90vw" : "(max-width:768px) 50vw, 25vw"} className={large ? "object-contain" : "object-cover"} />;
-  return item.art ? <PatchArt {...item.art} className={className} ariaLabel={item.alt} /> : null;
+function Visual({ item, large }: { item: GalleryItem; large?: boolean }) {
+  return <Image src={item.src} alt={item.alt} fill sizes={large ? "90vw" : "(max-width:768px) 50vw, 25vw"} className={large ? "object-contain" : "object-cover"} />;
 }
 
 export default function Gallery({ withFilters = true, limit }: { withFilters?: boolean; limit?: number }) {
@@ -79,8 +77,8 @@ export default function Gallery({ withFilters = true, limit }: { withFilters?: b
                 className="group relative block aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ink-700 to-ink-900 text-left"
                 aria-label={`View larger: ${item.title}`}
               >
-                <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-110 ${item.src ? "" : "p-6 group-hover:rotate-[-4deg]"}`}>
-                  <Visual item={item} className="h-full w-full" />
+                <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-110`}>
+                  <Visual item={item} />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink via-ink/70 to-transparent p-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   <p className="text-sm font-semibold text-white">{item.title}</p>
@@ -122,8 +120,8 @@ export default function Gallery({ withFilters = true, limit }: { withFilters?: b
               className="w-full max-w-4xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className={`relative mx-auto w-full ${current.src ? "h-[70vh]" : "aspect-square max-w-[min(70vh,560px)]"}`}>
-                <Visual item={current} className="h-full w-full" large />
+              <div className={`relative mx-auto w-full h-[70vh]`}>
+                <Visual item={current} large />
               </div>
               <figcaption className="mt-6 text-center">
                 <p className="font-display text-2xl uppercase text-white">{current.title}</p>

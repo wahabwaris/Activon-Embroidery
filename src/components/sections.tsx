@@ -15,20 +15,18 @@ import {
   Scissors,
   Tag,
 } from "lucide-react";
-import PatchArt from "./PatchArt";
 import Photo from "./Photo";
 import SectionHeading from "./SectionHeading";
 import { Reveal, Stagger, StaggerItem, Tilt } from "./motion";
 import { activeProducts, backings, type BackingKey } from "@/lib/catalog";
 import { testimonials } from "@/lib/testimonials";
 import { site } from "@/lib/site";
-import { media, slides } from "@/lib/media";
+import { media } from "@/lib/media";
 import { processSteps } from "@/lib/process";
 
 /* ---------- Product category cards ---------- */
 export function ProductCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
-  const shapesFor = { embroidered: "circle", sublimation: "shield", woven: "rounded" } as const;
   return (
     <Stagger className="grid gap-6 md:grid-cols-3">
       {activeProducts.map((p, i) => (
@@ -39,21 +37,7 @@ export function ProductCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
               className="group card relative flex h-full flex-col overflow-hidden p-6 transition-colors duration-500 hover:border-brand/50"
             >
               <div className="relative -mx-6 -mt-6 mb-2 aspect-[4/3] overflow-hidden border-b border-white/10 bg-ink-900">
-                {p.photo ? (
-                  <PhotoSlideshow photos={slides.details} className="!absolute inset-0" sizes="(max-width: 768px) 100vw, 33vw" />
-                ) : (
-                  <div className="grain absolute inset-0 grid place-items-center bg-gradient-to-br from-ink-700 to-ink-900 p-10">
-                    <PatchArt
-                      type={p.key}
-                      shape={shapesFor[p.key]}
-                      palette={p.art.palette}
-                      title="ACTIVON"
-                      subtitle={p.name.split(" ")[0].toUpperCase()}
-                      className="h-full w-auto transition-transform duration-700 group-hover:rotate-[-6deg] group-hover:scale-105"
-                      ariaLabel={`Illustration of a custom ${p.singular.toLowerCase()}`}
-                    />
-                  </div>
-                )}
+                <PhotoSlideshow photos={p.photos} start={i} className="!absolute inset-0" sizes="(max-width: 768px) 100vw, 33vw" />
                 <span className="absolute left-5 top-5 rounded-full bg-ink/70 px-3 py-1 font-display text-sm tracking-wider text-white backdrop-blur">0{i + 1}</span>
               </div>
               <H className="mt-6 font-display text-2xl uppercase text-white">{p.name}</H>
@@ -81,8 +65,10 @@ export function BackingOptions({ detailed = false, productName }: { detailed?: b
         const Icon = backingIcon[b.key];
         return (
           <StaggerItem key={b.key}>
-            <div className="card group relative h-full overflow-hidden p-7 transition hover:-translate-y-1 hover:border-white/25">
+            <div className="card group relative h-full overflow-hidden transition hover:-translate-y-1 hover:border-white/25">
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent opacity-0 transition group-hover:opacity-100" />
+              <Photo photo={media.backing[b.key]} className="aspect-[16/10]" sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="p-7">
               <div className="grid h-12 w-12 place-items-center rounded-lg bg-brand/10 text-brand-400 ring-1 ring-brand/30">
                 <Icon className="h-5 w-5" />
               </div>
@@ -90,6 +76,7 @@ export function BackingOptions({ detailed = false, productName }: { detailed?: b
                 {productName ? `${b.name.replace(" Backing", "")} ${productName}` : b.name}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-silver-300">{detailed ? b.detail : b.short}</p>
+              </div>
             </div>
           </StaggerItem>
         );

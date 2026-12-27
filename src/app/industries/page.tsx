@@ -3,13 +3,12 @@ import PhotoSlideshow from "@/components/PhotoSlideshow";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import Photo from "@/components/Photo";
 import SectionHeading from "@/components/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { CtaBanner } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
 import { industries } from "@/lib/industries";
-import { media, slides } from "@/lib/media";
+import { slides } from "@/lib/media";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries – Custom Patches for Brands, Uniforms, Teams & Distributors",

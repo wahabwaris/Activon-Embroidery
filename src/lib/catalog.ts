@@ -7,7 +7,7 @@
  * and set `active: true` once it is officially offered.
  */
 
-import { media, type Photo } from "./media";
+import { slides, type Photo } from "./media";
 
 export type ProductKey = "embroidered" | "sublimation" | "woven";
 export type BackingKey = "iron-on" | "sew-on" | "velcro";
@@ -65,9 +65,8 @@ export type Product = {
   applications: string[];
   faqs: { q: string; a: string }[];
   hashtags: string[];
-  art: { palette: [string, string, string]; label: string };
-  /** Real photo of this patch type, when available. */
-  photo?: Photo;
+  /** Pictures of this patch type; the first is the main one. */
+  photos: Photo[];
 };
 
 export const products: Product[] = [
@@ -115,8 +114,7 @@ export const products: Product[] = [
       { q: "Which border options are available for embroidered patches?", a: "Merrowed (overlocked) borders suit round, square and simple shapes; hot-cut or laser-cut edges are used for detailed custom outlines." },
     ],
     hashtags: ["#CustomEmbroideredPatches", "#EmbroideredPatches", "#EmbroideryPatch", "#CustomPatches", "#PatchManufacturer", "#WholesalePatches", "#IronOnPatches", "#SewOnPatches", "#VelcroPatches", "#LogoPatch"],
-    art: { palette: ["#d4af72", "#101010", "#f5f5f3"], label: "EMB" },
-    photo: media.detail.starLaurel,
+    photos: slides.embroidered,
   },
   {
     key: "sublimation",
@@ -162,7 +160,7 @@ export const products: Product[] = [
       { q: "Do you make sublimation patches in bulk for sports teams?", a: "Yes. We support bulk and wholesale orders for teams, clubs, academies and sportswear brands worldwide." },
     ],
     hashtags: ["#SublimationPatches", "#CustomSublimationPatches", "#FullColorPatches", "#PrintedPatches", "#CustomPatches", "#SportsPatches", "#TeamPatches", "#WholesalePatches", "#PatchManufacturer", "#VelcroPatches"],
-    art: { palette: ["#e3c896", "#3a2f1e", "#f5f5f3"], label: "SUB" },
+    photos: slides.sublimation,
   },
   {
     key: "woven",
@@ -208,7 +206,7 @@ export const products: Product[] = [
       { q: "Do you offer private-label woven patches?", a: "Yes. We support OEM and private-label woven patches for clothing brands, uniform suppliers and wholesalers." },
     ],
     hashtags: ["#WovenPatches", "#CustomWovenPatches", "#WovenLabels", "#WovenBadges", "#ClothingLabels", "#FashionBrand", "#CustomPatches", "#PrivateLabel", "#PatchManufacturer", "#WholesalePatches"],
-    art: { palette: ["#101010", "#c5c5c5", "#d4af72"], label: "WVN" },
+    photos: slides.woven,
   },
   // Future categories – keep `active: false` until officially offered.
   // { key: "pvc", active: false, slug: "pvc-patches", ... },

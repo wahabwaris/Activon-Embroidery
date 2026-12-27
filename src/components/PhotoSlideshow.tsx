@@ -39,6 +39,8 @@ export default function PhotoSlideshow({
   const ref = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(start % Math.max(photos.length, 1));
   const [visible, setVisible] = useState(false);
+  // Load only the current and next photo; earlier ones stay mounted.
+  const [loaded, setLoaded] = useState(2);
 
   useEffect(() => {
     const el = ref.current;
@@ -50,15 +52,20 @@ export default function PhotoSlideshow({
 
   useEffect(() => {
     if (!visible || reduce || photos.length < 2) return;
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % photos.length), interval);
+    const t = window.setInterval(() => {
+      setIndex((i) => (i + 1) % photos.length);
+      setLoaded((n) => Math.min(n + 1, photos.length));
+    }, interval);
     return () => window.clearInterval(t);
   }, [visible, reduce, photos.length, interval]);
 
   return (
-    <div ref={ref} data-img={className.includes("!absolute") ? "bg" : "reveal"} className={`relative overflow-hidden bg-ink-700 ${className}`} role="group" aria-roledescription="slideshow" aria-label={caption || photos[index]?.alt}>
+    <div ref={ref} data-img={className.includes("!absolute") ? "bg" : "reveal"} className={`relative isolate overflow-hidden bg-ink-700 ${className}`} role="group" aria-roledescription="slideshow" aria-label={caption || photos[index]?.alt}>
       <div data-img-inner className="absolute inset-0">
       {photos.map((ph, i) => {
         const active = i === index;
+        const first = start % photos.length;
+        if ((i - first + photos.length) % photos.length >= loaded) return null;
         return (
           <div
             key={ph.src}

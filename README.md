@@ -61,8 +61,7 @@ App Password, and put it in `SMTP_PASS`. Without SMTP the form still works and s
 1. **WhatsApp** – already set to +92 309 1190715 (floating button, contact page, footer). To change it,
    set `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only) and `NEXT_PUBLIC_WHATSAPP_DISPLAY` in `.env.local`.
 2. **Social links** → `NEXT_PUBLIC_*_URL` (icons appear automatically).
-3. **More product photos** – especially sublimation and woven patches and each backing type
-   (those sections still use vector illustrations). See "Media" below.
+3. **Real product photos** of your own or customer-approved designs, to replace the mockups over time. See "Media" below.
 4. **Genuine customer reviews** (with permission) → `src/lib/testimonials.ts`. None are invented.
 5. **Domain** → `NEXT_PUBLIC_SITE_URL`.
 6. **Google** → `NEXT_PUBLIC_GA_ID` (Analytics 4) and `GOOGLE_SITE_VERIFICATION` (Search Console),
@@ -74,14 +73,15 @@ App Password, and put it in `SMTP_PASS`. Without SMTP the form still works and s
   `hero-production-720.mp4` (~4 MB, phones) – the browser picks the right one. Encoded from the
   45 MB original, no audio. Poster/fallback image: `public/media/photos/hero-poster.webp`. The video
   autoplays muted and looped; on reduced-motion or data-saver devices the poster is shown instead.
-- **Photos:** `public/media/photos/*.webp`, registered in `src/lib/media.ts` (with alt text).
-  Production stills come from the video; detail shots are tight crops of finished patches.
-- **To add photos:** save as WebP/JPG in `public/media/photos/`, add an entry in `src/lib/media.ts`,
-  then use it in `src/lib/gallery.ts` (gallery) or set `photo:` on a product in `src/lib/catalog.ts`.
+- **Patch pictures** (`patch-*`, `close-*`, `bulk-stack-*`, `backing-*` in `public/media/photos/`, and
+  `public/media/shapes/`) are digital mockups of original sample designs – no third-party logos.
+  **Machine pictures** (`production-*`) are real stills from the factory video.
+- **To add or replace a picture:** save it as WebP in `public/media/photos/` (about 1500 x 1200 px), run
+  `python scripts/make-image-sizes.py` (makes the smaller copies the site needs), then register it in
+  `src/lib/media.ts`. Replacing a file with the same name needs only the script.
 - **Only publish designs you own or are authorized to show.** Photos of patches carrying other
   companies' logos (car makers, sports leagues, clubs, universities, film characters) can trigger
-  takedowns, search removal and customs seizures. The supplied photos were cropped so no
-  third-party logo is readable.
+  takedowns, search removal and customs seizures.
 
 ## Catalogue
 

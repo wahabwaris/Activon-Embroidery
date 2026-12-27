@@ -3,9 +3,8 @@ const nextConfig = {
   // Matches the requested URL style: /embroidered-patches/
   trailingSlash: true,
   poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
+  // Ready-made sizes; see src/lib/image-loader.ts
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   async headers() {
     return [
       {

@@ -89,7 +89,7 @@ export default function About() {
 
       <section className="pb-4 pt-20 md:pt-28">
         <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[media.production.head, media.detail.starLaurel, media.detail.merrowed, media.production.hoop].map((ph, i) => (
+          {[media.production.head, media.close.star, media.close.satin, media.production.hoop].map((ph, i) => (
             <Reveal key={ph.src} delay={i * 0.08}>
               <Photo photo={ph} className="aspect-[3/4] rounded-xl" sizes="(max-width:768px) 50vw, 25vw" position={i % 3 === 0 ? "50% 60%" : "center"} />
             </Reveal>
