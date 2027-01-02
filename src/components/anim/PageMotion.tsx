@@ -14,6 +14,10 @@ import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
  *  data-draw         line icons inside draw themselves
  *  data-stitch       dashed seam is sewn from left to right with the scroll
  *  data-rows         table rows slide in one after another
+ *  data-fill         paragraph brightens word by word with the scroll
+ *  data-shape        patch outline draws itself, then its stitching appears
+ *  data-drift="40"   element drifts by that many pixels while scrolling
+ *  data-expand       banner opens from a narrow strip to full width
  *
  * Framer Motion owns the fades on wrapper elements; GSAP only touches the
  * elements above, so the two never animate the same node.
@@ -94,6 +98,33 @@ export default function PageMotion({ children }: { children: ReactNode }) {
             el,
             { clipPath: "inset(0% 100% 0% 0%)" },
             { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "top 40%", scrub: 0.6 } }
+          );
+        });
+
+        all<HTMLElement>("[data-fill]").forEach((el) => {
+          // aria "none": the text stays readable and links inside keep working for screen readers.
+          const split = SplitText.create(el, { type: "words", aria: "none" });
+          gsap.fromTo(split.words, { opacity: 0.25 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 55%", scrub: 0.4 } });
+        });
+
+        all<SVGElement>("[data-shape]").forEach((el, i) => {
+          const [edge, seam] = Array.from(el.children);
+          gsap
+            .timeline({ delay: (i % 6) * 0.1, scrollTrigger: { trigger: el, start: "top 90%", once: true } })
+            .from(edge, { drawSVG: "0%", fillOpacity: 0, duration: 1.3, ease: "power2.inOut" })
+            .from(seam, { opacity: 0, strokeDashoffset: 60, duration: 0.9, ease: "power2.out" }, "-=0.4");
+        });
+
+        all<HTMLElement>("[data-drift]").forEach((el) => {
+          const d = Number(el.dataset.drift) || 30;
+          gsap.fromTo(el, { y: d }, { y: -d, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 0.5 } });
+        });
+
+        all<HTMLElement>("[data-expand]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { clipPath: "inset(6% 12% 6% 12% round 24px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 12px)", ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 0.5 } }
           );
         });
 

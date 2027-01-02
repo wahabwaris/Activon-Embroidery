@@ -12,7 +12,7 @@ const paths: Record<ShapeKey, string> = {
 /** Line drawing of a patch outline: solid edge with a row of stitching inside it. */
 export default function ShapeIcon({ shape, title, className = "" }: { shape: ShapeKey; title?: string; className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+    <svg data-shape viewBox="0 0 100 100" className={className} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       <path d={paths[shape]} fill="#d4af72" fillOpacity="0.08" stroke="#d4af72" strokeWidth="2.5" strokeLinejoin="round" />
       <path d={paths[shape]} transform="translate(50 50) scale(0.84) translate(-50 -50)" fill="none" stroke="#e3c896" strokeWidth="1.4" strokeDasharray="4 3" strokeLinejoin="round" />
     </svg>

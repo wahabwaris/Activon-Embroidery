@@ -10,6 +10,7 @@ import ConnectSection from "@/components/ConnectSection";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
+import PatchUses from "@/components/anim/PatchUses";
 import Marquee from "@/components/anim/Marquee";
 import StitchScene from "@/components/anim/StitchScene";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
@@ -21,13 +22,13 @@ import { industries } from "@/lib/industries";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Custom Patch Manufacturer | Embroidered, Sublimation & Woven Patches",
+    title: "Custom Patch Manufacturer & Wholesale Supplier",
     description:
-      "Activon Embroidery is a custom patch manufacturer and exporter for brands worldwide. Wholesale embroidered, sublimation and woven patches with iron-on, sew-on or Velcro backing. OEM & private label. Get a quote.",
+      "Custom patch manufacturer for brands worldwide. Wholesale embroidered, sublimation and woven patches with iron-on, sew-on or Velcro backing. Get a quote.",
     path: "/",
     keywords: [...seoKeywords.shortTail, ...seoKeywords.longTail.slice(0, 6)],
   }),
-  title: { absolute: "Custom Patch Manufacturer & Exporter | Embroidered, Sublimation & Woven Patches | Activon Embroidery" },
+  title: { absolute: "Custom Patch Manufacturer & Wholesale Supplier | Activon Embroidery" },
 };
 
 const homeFaqs = [
@@ -36,6 +37,9 @@ const homeFaqs = [
   { q: "Do you accept wholesale, bulk and OEM / private-label orders?", a: "Yes. Activon Embroidery focuses on wholesale and bulk production for brands, clothing manufacturers, uniform suppliers, teams, clubs, promotional companies and distributors, including OEM and private-label projects." },
   { q: "Do you ship custom patches internationally?", a: "Yes. We work with customers worldwide and ship orders internationally. The shipping method and cost are confirmed with your quotation." },
   { q: "How do I get a quote for custom patches?", a: "Use our Get a Quote form to share your design, patch type, size, quantity and backing preference. Our team will review it and reply by email or WhatsApp." },
+  { q: "Where can I order custom patches in bulk for my clothing brand?", a: "You can order directly from us as the manufacturer. Send your logo, the garment it goes on, the patch size and your quantity, and we quote embroidered, woven or sublimation patches with your choice of backing and packaging." },
+  { q: "What affects the price of custom patches?", a: "Mainly size, quantity, patch type, how much of the patch is stitched, the border and the backing. Larger quantities of one design usually bring the price per patch down, because the set-up work is shared across the run." },
+  { q: "What artwork do you need to make a custom logo patch?", a: "A vector file (AI, EPS, SVG or PDF) is ideal. A clear, high-resolution PNG or JPG also works. We prepare a proof from it for your approval before production." },
 ];
 
 const exportSteps = [
@@ -58,7 +62,7 @@ export default function Home() {
             <Reveal>
               <div className="relative mx-auto max-w-lg pb-16 pr-10 sm:pr-24">
                 <PhotoSlideshow photos={slides.production} className="aspect-[4/5] rounded-xl" sizes="(max-width:1024px) 90vw, 40vw" position="50% 60%" />
-                <div className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
+                <div data-drift="22" className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
                   <PhotoSlideshow photos={slides.patches} start={2} className="aspect-square" sizes="25vw" />
                 </div>
                 <div className="absolute -left-3 top-8 rounded-lg border border-white/10 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur sm:-left-6">
@@ -255,6 +259,28 @@ export default function Home() {
               <Photo photo={media.work.tailgate} className="col-span-3 aspect-[3/2] rounded-xl" sizes="25vw" />
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <PatchUses />
+
+      {/* Buying guide text */}
+      <section className="section border-t border-white/10">
+        <div className="container grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading eyebrow="Buying Custom Patches" title="Custom patches in bulk, made from your logo" />
+          </div>
+          <div className="space-y-6 text-lg leading-relaxed text-silver-200 lg:col-span-7 lg:text-xl">
+            <p data-fill>
+              Ordering custom patches starts with one decision: how the artwork should be made. Custom embroidered patches give a logo raised, stitched texture. Custom woven patches keep small lettering readable. Custom sublimation patches print gradients and photographs in full colour.
+            </p>
+            <p data-fill>
+              The second decision is how the patch is attached. Choose <Link className="text-white underline decoration-brand underline-offset-4" href="/patch-guides/custom-iron-on-patches/">iron-on patches</Link> for quick application, sew-on patches for garments that are washed often, or <Link className="text-white underline decoration-brand underline-offset-4" href="/patch-guides/custom-velcro-patches/">Velcro patches</Link> that can be swapped.
+            </p>
+            <p data-fill>
+              As a custom patch manufacturer and supplier, we quote <Link className="text-white underline decoration-brand underline-offset-4" href="/patch-guides/wholesale-bulk-custom-patches/">wholesale custom patches</Link> by size, quantity and finish, and nothing is stitched until you approve the artwork proof.
+            </p>
+          </div>
         </div>
       </section>
 

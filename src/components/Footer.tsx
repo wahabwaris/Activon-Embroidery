@@ -5,6 +5,7 @@ import FooterWordmark from "./anim/FooterWordmark";
 import SocialIcons, { WhatsAppIcon } from "./SocialIcons";
 import { site, whatsappLink } from "@/lib/site";
 import { activeProducts } from "@/lib/catalog";
+import { guides } from "@/lib/guides";
 
 const quick = [
   { label: "Home", href: "/" },
@@ -57,6 +58,16 @@ export default function Footer() {
               <li key={p.slug}>
                 <Link href={`/${p.slug}/`} className="text-silver-300 transition hover:text-white">
                   {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-silver-500">Patch Guides</h2>
+          <ul className="mt-5 grid gap-2.5 text-sm">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/patch-guides/${g.slug}/`} className="text-silver-300 transition hover:text-white">
+                  {g.label}
                 </Link>
               </li>
             ))}

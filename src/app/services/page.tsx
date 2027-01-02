@@ -13,7 +13,7 @@ import { filled, media, slides } from "@/lib/media";
 export const metadata: Metadata = pageMetadata({
   title: "Services – Custom Patch Manufacturing, OEM & Export",
   description:
-    "Activon Embroidery services: custom patch manufacturing, artwork & digitizing, OEM and private label, bulk and wholesale production, packaging and international shipping.",
+    "Custom patch manufacturing services: logo digitizing, bulk production, OEM and private label, custom packaging and international shipping.",
   path: "/services/",
   keywords: ["custom patch services", "patch digitizing service", "OEM patch production", "wholesale patch supplier", "patch export"],
 });

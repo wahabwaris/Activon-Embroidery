@@ -10,7 +10,7 @@ import { activeProducts } from "@/lib/catalog";
 export const metadata: Metadata = pageMetadata({
   title: "Custom Patches – Embroidered, Sublimation & Woven",
   description:
-    "Explore Activon Embroidery's three custom patch types – embroidered, sublimation and woven – each available with iron-on, sew-on or Velcro backing for wholesale and OEM orders.",
+    "Compare custom embroidered, sublimation and woven patches, each with iron-on, sew-on or Velcro backing. Wholesale and OEM orders shipped worldwide.",
   path: "/products/",
   keywords: ["custom patches", "types of custom patches", "embroidered vs woven patches", "sublimation vs embroidered patches", "wholesale custom patches"],
 });

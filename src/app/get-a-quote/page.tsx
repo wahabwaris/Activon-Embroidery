@@ -7,7 +7,7 @@ import { activeProducts, type ProductKey } from "@/lib/catalog";
 export const metadata: Metadata = pageMetadata({
   title: "Get a Quote – Custom Patches Wholesale & OEM",
   description:
-    "Request a free quotation for custom embroidered, sublimation or woven patches. Upload your design, choose size, shape and iron-on, sew-on or Velcro backing. Wholesale & OEM orders worldwide.",
+    "Request a free quote for custom embroidered, sublimation or woven patches. Upload your design and choose the size, shape, backing and quantity.",
   path: "/get-a-quote/",
   keywords: ["custom patches quote", "custom patch price", "bulk patch quote", "wholesale patches quote", "custom patches order online"],
 });

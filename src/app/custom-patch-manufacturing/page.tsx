@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Custom Patch Manufacturing – Your Artwork, Any Shape & Size",
   description:
-    "Custom patch manufacturing from your logo or artwork: embroidered, sublimation or woven patches in custom shapes, sizes and colours with iron-on, sew-on or Velcro backing. Bulk production worldwide.",
+    "Custom patch manufacturing from your logo: embroidered, sublimation or woven patches in any shape, size and colour, with your choice of backing.",
   path: "/custom-patch-manufacturing/",
   keywords: ["custom patch manufacturing", "make custom patches from logo", "custom logo patches bulk", "custom patch production", "custom shape patches"],
 });

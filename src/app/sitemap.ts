@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { activeProducts } from "@/lib/catalog";
+import { guides } from "@/lib/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -8,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/", 1, "weekly"],
     ["/products/", 0.9, "weekly"],
     ...activeProducts.map((p) => [`/${p.slug}/`, 0.9, "weekly"] as [string, number, "weekly"]),
+    ["/patch-guides/", 0.8, "monthly"],
+    ...guides.map((g) => [`/patch-guides/${g.slug}/`, 0.8, "monthly"] as [string, number, "monthly"]),
     ["/services/", 0.8, "monthly"],
     ["/custom-patch-manufacturing/", 0.8, "monthly"],
     ["/industries/", 0.7, "monthly"],

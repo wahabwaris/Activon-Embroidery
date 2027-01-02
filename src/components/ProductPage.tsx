@@ -9,6 +9,7 @@ import Photo from "./Photo";
 import ShapeIcon from "./ShapeIcon";
 import SectionHeading from "./SectionHeading";
 import QuoteForm from "./QuoteForm";
+import GuideLinks from "./GuideLinks";
 import Faq from "./Faq";
 import JsonLd from "./JsonLd";
 import { Reveal, Stagger, StaggerItem } from "./motion";
@@ -57,7 +58,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
           <Reveal>
             <div className="relative mx-auto max-w-md pb-10 pl-10">
               <PhotoSlideshow photos={p.key === "embroidered" ? slides.production : [...p.photos].reverse()} className="aspect-[4/5] rounded-xl" sizes="(max-width:1024px) 90vw, 35vw" priority />
-              <div className="absolute bottom-0 left-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
+              <div data-drift="18" className="absolute bottom-0 left-0 w-1/2 overflow-hidden rounded-xl border-4 border-ink shadow-2xl">
                 <PhotoSlideshow photos={p.photos} className="aspect-square" sizes="20vw" />
               </div>
             </div>
@@ -78,7 +79,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
           </div>
           <Reveal className="prose-a text-lg lg:col-span-7" delay={0.1}>
             {p.intro.map((t) => (
-              <p key={t}>{t}</p>
+              <p key={t} data-fill>{t}</p>
             ))}
           </Reveal>
         </div>
@@ -215,6 +216,8 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
           </div>
         </div>
       </section>
+
+      <GuideLinks product={p.key} />
 
       {/* Related */}
       <section className="section">

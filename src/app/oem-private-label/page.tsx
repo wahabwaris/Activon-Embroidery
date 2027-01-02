@@ -14,7 +14,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "OEM Patch Manufacturer & Private Label Patches",
   description:
-    "OEM and private-label patch manufacturing for clothing brands, uniform makers, sports teams, promotional companies, wholesalers and e-commerce brands. Custom designs, bulk orders and packaging.",
+    "OEM and private-label patch manufacturing for clothing brands, uniform makers and wholesalers. Your design, bulk production and custom packaging.",
   path: "/oem-private-label/",
   keywords: ["OEM patch manufacturer", "private label patches", "private label embroidered patches", "OEM custom patches for clothing brands", "white label patches wholesale"],
 });

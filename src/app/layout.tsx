@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
+import ScrollProgress from "@/components/anim/ScrollProgress";
 import Analytics from "@/components/Analytics";
 import { site } from "@/lib/site";
 import { seoKeywords } from "@/lib/catalog";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        <ScrollProgress />
         <Header />
         <main id="main">{children}</main>
         <Footer />

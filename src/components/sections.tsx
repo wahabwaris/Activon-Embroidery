@@ -149,7 +149,7 @@ export function CtaBanner({
     <section className="section">
       <div className="container">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-xl px-6 py-16 text-center sm:px-12 md:py-24">
+          <div data-expand className="relative isolate overflow-hidden rounded-xl px-6 py-16 text-center sm:px-12 md:py-24">
             <Photo photo={filled(media.work.spreadFlags)} className="!absolute inset-0 -z-20" sizes="100vw" />
             <div className="absolute inset-0 -z-10 bg-ink/80" />
             <div className="absolute inset-x-0 top-0 -z-10 h-1 bg-brand" />

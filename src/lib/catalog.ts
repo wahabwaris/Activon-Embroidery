@@ -77,9 +77,9 @@ export const products: Product[] = [
     name: "Embroidered Patches",
     singular: "Embroidered Patch",
     cardText: "Custom embroidered patches featuring stitched designs, vibrant threads and detailed craftsmanship.",
-    metaTitle: "Custom Embroidered Patches Manufacturer | Wholesale & OEM",
+    metaTitle: "Custom Embroidered Patches Manufacturer",
     metaDescription:
-      "Order custom embroidered patches in bulk from Activon Embroidery. Any shape and size, vibrant thread colours, merrowed or cut borders, with iron-on, sew-on or Velcro backing. Worldwide shipping.",
+      "Custom embroidered patches in bulk, direct from the manufacturer. Any shape or size, merrowed or cut borders, iron-on, sew-on or Velcro backing.",
     keywords: [
       "custom embroidered patches",
       "embroidered patches manufacturer",
@@ -123,9 +123,9 @@ export const products: Product[] = [
     name: "Sublimation Patches",
     singular: "Sublimation Patch",
     cardText: "Full-colour custom sublimation patches suitable for detailed artwork, gradients and photographic-style designs.",
-    metaTitle: "Custom Sublimation Patches | Full-Colour Printed Patch Manufacturer",
+    metaTitle: "Custom Sublimation Patches | Full-Colour Printed",
     metaDescription:
-      "Custom sublimation patches with unlimited colours, gradients and photographic detail. Bulk and wholesale orders, custom shapes, merrowed borders, iron-on, sew-on or Velcro backing. Request a quote.",
+      "Custom sublimation patches with full-colour gradients and photographic detail. Bulk and wholesale orders in custom shapes. Request a quote.",
     keywords: [
       "custom sublimation patches",
       "sublimated patches manufacturer",
@@ -169,9 +169,9 @@ export const products: Product[] = [
     name: "Woven Patches",
     singular: "Woven Patch",
     cardText: "Custom woven patches designed for fine details, small lettering and clean, precise designs.",
-    metaTitle: "Custom Woven Patches Manufacturer | Fine-Detail Woven Badges",
+    metaTitle: "Custom Woven Patches Manufacturer",
     metaDescription:
-      "Custom woven patches for fine detail and small lettering. Ideal for fashion brands, uniforms and accessories. Wholesale, bulk and private-label orders with iron-on, sew-on or Velcro backing.",
+      "Custom woven patches for fine detail and small lettering. Wholesale and private-label orders for fashion brands, uniforms and accessories.",
     keywords: [
       "custom woven patches",
       "woven patches manufacturer",

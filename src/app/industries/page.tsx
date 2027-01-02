@@ -9,11 +9,12 @@ import { CtaBanner } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
 import { industries } from "@/lib/industries";
 import { slides } from "@/lib/media";
+import GuideLinks from "@/components/GuideLinks";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries – Custom Patches for Brands, Uniforms, Teams & Distributors",
+  title: "Custom Patches by Industry",
   description:
-    "Custom patches for clothing brands, uniform and workwear suppliers, sports teams, schools, promotional companies, wholesale distributors and e-commerce brands. Wholesale & OEM.",
+    "Custom patches for clothing brands, uniform suppliers, sports teams, schools, promotional companies and wholesale distributors. Bulk and OEM orders.",
   path: "/industries/",
   keywords: ["custom patches for clothing brands", "uniform patches manufacturer", "sports team patches wholesale", "promotional patches bulk", "patches for e-commerce brands"],
 });
@@ -75,6 +76,8 @@ export default function Industries() {
           </div>
         </div>
       </section>
+
+      <GuideLinks />
 
       <CtaBanner />
     </>

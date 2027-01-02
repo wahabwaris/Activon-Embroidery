@@ -6,21 +6,63 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site, whatsappLink, whatsappMessage } from "@/lib/site";
-import { WhatsAppIcon } from "./SocialIcons";
+import { SocialGlyph, WhatsAppIcon, socialProfiles } from "./SocialIcons";
+
+const dock = { show: { transition: { staggerChildren: 0.1, staggerDirection: -1, delayChildren: 0.3 } }, hide: {} };
+const dockItem = {
+  hide: { opacity: 0, y: 24, scale: 0.4 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 18 } },
+};
+
+/** Small profile links stacked above the WhatsApp button; the name slides out on hover. */
+function SocialDock() {
+  return (
+    <motion.ul aria-label="Our social media profiles" variants={dock} initial="hide" animate="show" exit={{ opacity: 0, transition: { duration: 0.15 } }} className="flex w-14 flex-col items-center gap-2">
+      {socialProfiles().map(({ key, url, label }) => (
+        <motion.li key={key} variants={dockItem} whileHover={{ scale: 1.12 }} whileTap={{ scale: 0.92 }}>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${site.name} on ${label}`}
+            className="group relative grid h-9 w-9 place-items-center rounded-full border border-brand/50 bg-ink/90 text-brand-400 shadow-lg shadow-black/40 transition-colors duration-300 hover:bg-brand hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          >
+            <SocialGlyph name={key} className="h-4 w-4" />
+            <span aria-hidden className="pointer-events-none absolute right-full mr-2 hidden translate-x-2 whitespace-nowrap rounded bg-ink px-2 py-1 text-[11px] font-semibold text-white opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+              {label}
+            </span>
+          </a>
+        </motion.li>
+      ))}
+    </motion.ul>
+  );
+}
 
 /**
- * Floating WhatsApp button. Clicking it opens a small chat preview that shows
+ * Floating WhatsApp button, with the other social profiles above it. Clicking it opens a small chat preview that shows
  * the exact message (which says it comes from the Activon Embroidery website)
  * before the visitor continues to WhatsApp.
  */
 export default function WhatsAppFloat() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  // On phones the opening screen has full-width buttons: keep the profile icons off them until the visitor scrolls.
+  const [docked, setDocked] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const message = whatsappMessage(pathname);
   const href = whatsappLink(message);
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const update = () => setDocked(window.innerWidth >= 640 || window.scrollY > window.innerHeight * 0.6);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -85,6 +127,7 @@ export default function WhatsAppFloat() {
           </motion.div>
         )}
       </AnimatePresence>
+      <AnimatePresence>{docked && !open && <SocialDock key="dock" />}</AnimatePresence>
 
       <motion.button
         type="button"

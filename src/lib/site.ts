@@ -2,7 +2,7 @@ export const site = {
   name: "Activon Embroidery",
   tagline: "Your Design. Our Craft.",
   email: "activonembroidery@gmail.com",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.activonembroidery.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://activon-embroidery.vercel.app").replace(/\/$/, ""),
   // Set here only (no environment variable), so an old value saved on the host cannot override it.
   whatsapp: "923443867900",
   whatsappDisplay: "+92 344 3867900",
@@ -49,6 +49,7 @@ export const nav: NavItem[] = [
       { label: "Embroidered Patches", href: "/embroidered-patches/" },
       { label: "Sublimation Patches", href: "/sublimation-patches/" },
       { label: "Woven Patches", href: "/woven-patches/" },
+      { label: "Patch Guides", href: "/patch-guides/" },
       { label: "Product Catalogue", href: "/catalogue/" },
     ],
   },

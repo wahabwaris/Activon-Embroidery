@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Address used in canonical links, the sitemap and WhatsApp messages. On Vercel it is always the
+  // production domain that is really connected, so search engines are never sent to a dead address.
+  env: {
+    NEXT_PUBLIC_SITE_URL:
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://activon-embroidery.vercel.app",
+  },
   // Matches the requested URL style: /embroidered-patches/
   trailingSlash: true,
   poweredByHeader: false,

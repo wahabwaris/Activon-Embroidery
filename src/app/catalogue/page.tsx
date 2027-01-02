@@ -17,7 +17,7 @@ import { site, whatsappLink, whatsappMessage } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Product Catalogue 2026 – Custom Patches (PDF Download)",
   description:
-    "Download the Activon Embroidery product catalogue: embroidered, sublimation and woven patches, iron-on, sew-on and Velcro backing, customization options, ordering process and contact details.",
+    "Download the Activon Embroidery catalogue: embroidered, sublimation and woven patches, backing and border options, and how to order in bulk.",
   path: "/catalogue/",
   keywords: ["custom patch catalogue", "patch catalog pdf", "embroidered patches catalogue", "wholesale patch catalogue", "custom patch price list request"],
 });

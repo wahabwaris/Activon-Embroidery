@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us – Custom Patch Manufacturing Partner",
   description:
-    "Learn about Activon Embroidery, a custom patch manufacturer and supplier of embroidered, sublimation and woven patches for wholesale, bulk and OEM / private-label customers worldwide.",
+    "Activon Embroidery is a custom patch manufacturer and supplier of embroidered, sublimation and woven patches for wholesale and private-label buyers.",
   path: "/about-us/",
   keywords: ["about Activon Embroidery", "custom patch company", "patch manufacturing partner", "international patch supplier"],
 });

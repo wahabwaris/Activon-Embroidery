@@ -72,7 +72,7 @@ Fill in `terms` at the top of `src/lib/business.ts` once the figures are confirm
 3. **Photos still missing:** woven patches, and close-ups of iron-on, sew-on and Velcro backing. Woven pages use factory
    pictures and the backing cards use icons until they are supplied. See "Media" below.
 4. **Genuine customer reviews** (with permission) → `src/lib/testimonials.ts`. None are invented.
-5. **Domain** → `NEXT_PUBLIC_SITE_URL`.
+5. **Domain** → connect it in Vercel; the site address follows automatically.
 6. **Google** → `NEXT_PUBLIC_GA_ID` (Analytics 4) and `GOOGLE_SITE_VERIFICATION` (Search Console),
    then submit `https://your-domain/sitemap.xml` in Search Console.
 
@@ -176,7 +176,6 @@ trailing-slash URLs as requested. Keyword & hashtag plan: `SEO-KEYWORDS-AND-HASH
 
 | Name | Value |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | your live address, e.g. `https://www.activonembroidery.com` (or the `*.vercel.app` URL at first) |
 | `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `465` |
 | `SMTP_USER` | `activonembroidery@gmail.com` |
 | `SMTP_PASS` | your Gmail **App Password** (not your normal password) |
@@ -186,7 +185,7 @@ trailing-slash URLs as requested. Keyword & hashtag plan: `SEO-KEYWORDS-AND-HASH
 
 4. Click **Deploy**. Every later `git push` to `main` redeploys automatically.
 5. Custom domain: Vercel project → **Settings → Domains** → add `activonembroidery.com`, then set the
-   DNS records Vercel shows at your domain registrar. Update `NEXT_PUBLIC_SITE_URL` and redeploy.
+   DNS records Vercel shows at your domain registrar. Then redeploy: canonical links and the sitemap switch to it.
 
 **On Vercel, inquiries arrive by email** (set the SMTP variables). Vercel's disk is temporary, so the
 `/admin/` dashboard only shows recent inquiries and loses them on redeploy. For a permanent

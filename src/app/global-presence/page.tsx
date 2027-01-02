@@ -14,7 +14,7 @@ import { slides } from "@/lib/media";
 export const metadata: Metadata = pageMetadata({
   title: "Global Presence – Custom Patches Shipped Worldwide",
   description:
-    "Order custom patches from anywhere in the world. Activon Embroidery works with international buyers by email and WhatsApp, with artwork proofs, export packing and worldwide shipping.",
+    "Order custom patches from anywhere in the world, with artwork proofs, export packing, worldwide shipping and direct contact by email and WhatsApp.",
   path: "/global-presence/",
   keywords: ["international custom patch manufacturer", "custom patches worldwide shipping", "patch exporter", "import custom patches", "overseas patch supplier"],
 });
