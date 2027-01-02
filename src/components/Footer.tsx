@@ -33,7 +33,8 @@ export default function Footer() {
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-silver-500">
             Custom patch manufacturer and supplier of embroidered, sublimation and woven patches for wholesale, bulk and OEM / private-label customers worldwide.
           </p>
-          <SocialIcons className="mt-6" />
+          <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-silver-500">Connect With Us</h2>
+          <SocialIcons className="mt-4" />
         </div>
 
         <nav aria-label="Quick links" className="lg:col-span-3">

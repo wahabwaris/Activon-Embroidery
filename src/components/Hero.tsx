@@ -53,8 +53,11 @@ export default function Hero() {
       {/* Background video + fallback poster */}
       <div data-hero-frame className="absolute inset-0 -z-20 overflow-hidden" style={{ clipPath: "inset(0% 0% 0% 0%)" }}>
       <div data-hero-media className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={media.heroPoster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        <picture>
+          <source srcSet={media.hero.portrait.poster} media="(orientation: portrait)" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={media.hero.landscape.poster} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        </picture>
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? "opacity-100" : "opacity-0"}`}
@@ -63,11 +66,10 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
-          poster={media.heroPoster}
           aria-hidden
         >
-          <source src={media.heroVideo.sd} type="video/mp4" media="(max-width: 767px)" />
-          <source src={media.heroVideo.hd} type="video/mp4" />
+          <source src={media.hero.portrait.video} type="video/mp4" media="(orientation: portrait)" />
+          <source src={media.hero.landscape.video} type="video/mp4" />
         </video>
       </div>
       </div>
@@ -78,21 +80,21 @@ export default function Hero() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
 
       <div data-hero-copy className="container relative">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 py-1.5 pl-2 pr-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-silver-200 backdrop-blur-md"
+            className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 py-1.5 pl-2 pr-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-silver-200 sm:tracking-[0.22em] backdrop-blur-md"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
             </span>
-            Custom patch manufacturer · Wholesale · OEM · Export
+            B2B patch manufacturer &amp; exporter
           </motion.p>
 
-          <h1 className="h-display mt-6 text-[2.6rem] text-white sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
+          <h1 className="h-display mt-6 text-[2.6rem] text-white sm:text-6xl xl:text-[4.6rem]">
             <WordsReveal text="Custom Patch Manufacturing" />
             <span className="block">
               <WordsReveal text="for Brands" />{" "}
@@ -104,9 +106,17 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6, ease }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-silver-200 sm:text-lg"
+            className="mt-5 max-w-2xl text-lg font-semibold leading-snug text-white sm:text-2xl"
           >
-            Custom embroidered, sublimation, and woven patches manufactured to bring your designs to life. Quality craftsmanship, flexible customization, and competitive wholesale pricing.
+            Your Trusted Manufacturing Partner for Custom Embroidered, Sublimation &amp; Woven Patches.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.68, ease }}
+            className="mt-4 max-w-xl text-base leading-relaxed text-silver-200"
+          >
+            We manufacture for international brands, clothing labels, uniform suppliers and distributors, from wholesale runs to OEM and private label.
           </motion.p>
 
           <motion.div

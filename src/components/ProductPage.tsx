@@ -1,10 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import PhotoSlideshow from "./PhotoSlideshow";
 import { ArrowRight } from "lucide-react";
 import PageHero from "./PageHero";
+import Gallery from "./Gallery";
+import { filled, slides } from "@/lib/media";
+import { galleryItems } from "@/lib/gallery";
 import Photo from "./Photo";
-import { media, shapeImage, slides } from "@/lib/media";
+import ShapeIcon from "./ShapeIcon";
 import SectionHeading from "./SectionHeading";
 import QuoteForm from "./QuoteForm";
 import Faq from "./Faq";
@@ -82,15 +84,16 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
         </div>
       </section>
 
-      <section className="pt-20 md:pt-28">
-        <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[...p.photos, media.backing["iron-on"], media.backing.velcro].slice(0, 4).map((ph, i) => (
-            <Reveal key={ph.src} delay={i * 0.08}>
-              <Photo photo={ph} className="aspect-square rounded-xl" sizes="(max-width:768px) 50vw, 25vw" />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {galleryItems.some((g) => g.tags.includes(p.key)) && (
+        <section className="pt-20 md:pt-28">
+          <div className="container">
+            <SectionHeading eyebrow="Examples" title={`${p.singular} examples`} text="Click any picture to see it larger." />
+            <div className="mt-12">
+              <Gallery withFilters={false} only={p.key} limit={12} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Design customization */}
       <section className="section">
@@ -118,7 +121,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
             {shapes.map((s) => (
               <StaggerItem key={s.key}>
                 <div className="group card flex flex-col items-center p-5 transition hover:border-brand/40">
-                  <Image src={shapeImage(p.key, s.key)} alt={`${s.name} ${p.singular.toLowerCase()}`} width={480} height={480} sizes="(max-width:640px) 45vw, 180px" className="w-full transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" />
+                  <ShapeIcon shape={s.key} title={`${s.name} ${p.singular.toLowerCase()}`} className="w-full max-w-[150px] transition-transform duration-500 group-hover:scale-105" />
                   <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-silver-300">{s.name}</p>
                 </div>
               </StaggerItem>
@@ -221,7 +224,7 @@ export default function ProductPage({ productKey }: { productKey: ProductKey }) 
             {others.map((o) => (
               <Reveal key={o.key}>
                 <Link href={`/${o.slug}/`} className="group card flex items-center gap-4 p-5 transition hover:border-brand/40 sm:gap-6 sm:p-6">
-                  <Image src={shapeImage(o.key, "circle")} alt={o.name} width={480} height={480} sizes="96px" className="h-16 w-16 shrink-0 transition-transform duration-500 group-hover:rotate-12 sm:h-24 sm:w-24" />
+                  <Photo photo={filled(o.photos[0])} className="h-20 w-20 shrink-0 rounded-lg sm:h-24 sm:w-24" sizes="96px" />
                   <div className="min-w-0">
                     <h3 className="font-display text-xl uppercase text-white sm:text-2xl">{o.name}</h3>
                     <p className="mt-1 text-sm text-silver-300">{o.cardText}</p>

@@ -1,20 +1,27 @@
 /**
- * Site imagery.
- * - `production`, `heroVideo`: real footage from the factory floor.
- * - `patch`, `close`, `bulk`, `backing`: digital mockups of original designs, rendered thread by
- *   thread. Swap in photographs of your own (or customer-approved) patches whenever you have them.
+ * Site imagery: real photographs and footage only.
+ * - `production`, `factory`, `hero`: taken on the factory floor.
+ * - `work`: product photographs supplied by the client.
  */
-export type Photo = { src: string; alt: string; w: number; h: number };
+export type Photo = {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  /** Always show the whole picture; the frame is filled with a soft blur of it instead of cropping. */
+  contain?: boolean;
+};
 
 const p = (name: string, alt: string, w: number, h: number): Photo => ({ src: `/media/photos/${name}.webp`, alt, w, h });
 
-const patch = (name: string, what: string) => p(`patch-${name}`, `Custom ${what}`, 1500, 1200);
-const close = (name: string, what: string) => p(`close-${name}`, `Close-up of ${what} on a custom patch`, 1400, 1120);
+const work = (name: string, alt: string, w = 1200, h = 1600) => ({ ...p(`work-${name}`, alt, w, h), contain: true });
 
 export const media = {
-  /** 1080p for tablets/desktops, 720p for phones. */
-  heroVideo: { hd: "/media/hero-production-1080.mp4", sd: "/media/hero-production-720.mp4" },
-  heroPoster: "/media/photos/hero-poster.webp",
+  /** Blend of the machine and hand-trimming clips, framed separately for wide and upright screens. */
+  hero: {
+    landscape: { video: "/media/hero-landscape.mp4", poster: "/media/hero-landscape.webp" },
+    portrait: { video: "/media/hero-portrait.mp4", poster: "/media/hero-portrait.webp" },
+  },
 
   production: {
     line: p("production-f19", "Row of multi-head embroidery machines running a patch production order", 788, 1400),
@@ -25,52 +32,46 @@ export const media = {
     hoop: p("production-f15", "Embroidery head with active needle bar over a framed patch", 788, 1400),
   },
 
-  patch: {
-    activon: patch("activon", "round embroidered patch in black and gold with a leaf motif"),
-    mountain: patch("mountain", "round embroidered patch with a mountain sunset scene"),
-    shield: patch("shield", "embroidered team shield patch with a gold star and stripes"),
-    anchor: patch("anchor", "round embroidered patch with a navy anchor and gold rope"),
-    hexbolt: patch("hexbolt", "hexagon embroidered patch with a gold lightning bolt"),
-    rectlogo: patch("rectlogo", "rounded rectangle embroidered patch with raised satin lettering"),
-    sunset: patch("sunset", "round sublimation patch with a full-colour sunset gradient"),
-    sportsub: patch("sportsub", "sublimation team shield patch with gradients and number print"),
-    wovenlabel: patch("wovenlabel", "woven brand label patch with fine small lettering"),
-    wovencrest: patch("wovencrest", "round woven badge with fine line detail"),
+  work: {
+    liberty: work("liberty", "Die-cut embroidered Statue of Liberty patch on a flag background, held in a hand"),
+    chief: work("chief", "Round embroidered patch of a chief in a feather headdress with a white border"),
+    texas: work("texas", "Round embroidered veteran patches with a Texas map and raised lettering", 736, 736),
+    eagle: work("eagle", "Round moulded 3D eagle badge with a chain border, held in a hand", 736, 919),
+    tailgate: work("tailgate", "Full-colour printed patches with yellow merrowed borders, laid on grass", 736, 552),
+    eventBox: work("event-box", "Box packed with stacks of custom-shaped printed event patches", 736, 981),
+    bull: work("bull", "Navy and gold embroidered shield patch with a bull emblem, held in a hand"),
+    baseball: work("baseball", "Round embroidered baseball club patch in blue, white and red"),
+    campusBlue: work("campus-blue", "Round embroidered university crest patch in blue and gold"),
+    campusRed: work("campus-red", "Round embroidered university patch in red and silver with a rope border"),
+    cannon: work("cannon", "Embroidered football crest patch in red, blue and gold, held in a hand"),
+    skater: work("skater", "Round embroidered hockey patch in green and navy, held in a hand"),
+    spreadFlags: work("spread-flags", "Table covered with many designs of finished embroidered patches"),
+    spreadCampus: work("spread-campus", "Large batch of finished embroidered patches sorted by design"),
+    spreadCrests: work("spread-crests", "Rows of finished embroidered crest patches from several bulk runs"),
   },
 
-  close: {
-    satin: close("satin-gold", "gold satin stitching and a merrowed border"),
-    star: close("star", "a raised gold satin-stitch star"),
-    fill: close("fill-stitch", "layered fill stitching"),
-    lettering: close("lettering", "raised embroidered lettering"),
-    woven: close("woven-text", "fine woven lettering"),
-    sublimation: close("sublimation", "full-colour sublimation print on fabric"),
-  },
-
-  bulk: {
-    one: p("bulk-stack-1", "Rows of matching custom patches from one bulk order", 2000, 1200),
-    two: p("bulk-stack-2", "Large mixed spread of custom embroidered, woven and sublimation patches", 2000, 1200),
-    three: p("bulk-stack-3", "Stacks of finished custom patches sorted by design", 2000, 1200),
-  },
-
-  backing: {
-    "iron-on": p("backing-iron-on", "Front of a custom patch beside its glossy iron-on backing", 1500, 1200),
-    "sew-on": p("backing-sew-on", "Front of a custom patch beside its plain sew-on back", 1500, 1200),
-    velcro: p("backing-velcro", "Front of a custom patch beside its black Velcro hook backing", 1500, 1200),
+  factory: {
+    trimming: p("factory-trimming", "Cutting an embroidered patch out of the fabric by hand with a hot knife", 1080, 1920),
+    hoops: p("factory-hoops", "Embroidery machine head stitching navy fabric in a round hoop", 1080, 1920),
+    heads: p("factory-heads", "Neighbouring embroidery heads stitching the same patch design", 1080, 1920),
+    floor: p("factory-floor", "Long row of multi-head embroidery machines on the factory floor", 1080, 1920),
   },
 };
 
-/** Transparent patch picture for any type + shape, e.g. shapeImage("woven", "hexagon"). */
-export const shapeImage = (type: string, shape: string) => `/media/shapes/${type}-${shape}.webp`;
+/** Fills its frame edge to edge: for wide banners and backgrounds, where a small crop does not matter. */
+export const filled = (photo: Photo): Photo => ({ ...photo, contain: false });
+
+const { production, factory, work: w } = media;
 
 /** Ordered photo sets used by slideshows (one image after another). */
 export const slides = {
-  production: [media.production.head, media.production.headAlt, media.production.hoop, media.production.lineAlt, media.production.line, media.production.lineWide],
-  line: [media.production.line, media.production.lineWide, media.production.lineAlt],
-  machines: [media.production.headAlt, media.production.hoop, media.production.head],
-  embroidered: [media.patch.activon, media.close.star, media.patch.mountain, media.patch.shield, media.close.satin, media.patch.anchor, media.patch.rectlogo, media.close.fill, media.patch.hexbolt],
-  sublimation: [media.patch.sunset, media.patch.sportsub, media.close.sublimation],
-  woven: [media.patch.wovenlabel, media.patch.wovencrest, media.close.woven],
-  patches: [media.patch.mountain, media.patch.wovencrest, media.patch.sunset, media.patch.shield, media.patch.activon, media.patch.sportsub, media.patch.wovenlabel],
-  bulk: [media.bulk.two, media.bulk.three, media.bulk.one],
+  production: [factory.hoops, production.head, factory.trimming, production.hoop, factory.floor, production.lineAlt],
+  line: [factory.floor, production.line, production.lineWide, production.lineAlt],
+  machines: [factory.heads, production.headAlt, factory.hoops, production.hoop],
+  embroidered: [w.liberty, w.chief, w.texas, w.campusBlue, w.baseball, w.campusRed],
+  sublimation: [w.tailgate, w.eventBox],
+  // No woven patch photographs supplied yet: factory pictures stand in until there are some.
+  woven: [production.lineWide, factory.heads, production.line],
+  patches: [w.chief, w.liberty, w.texas, w.eagle, w.tailgate],
+  bulk: [filled(w.spreadFlags), filled(w.eventBox), filled(w.spreadCampus)],
 };

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { ArrowRight, Download, Globe, Mail, Phone } from "lucide-react";
 import Photo from "@/components/Photo";
+import ShapeIcon from "@/components/ShapeIcon";
 import { LogoImage } from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 import Sheet, { SheetTitle, Spec } from "@/components/catalogue/Sheet";
 import PrintButton from "@/components/catalogue/PrintButton";
 import { processSteps } from "@/lib/process";
 import { activeProducts, backings, getProduct, shapes, type Product } from "@/lib/catalog";
-import { media, shapeImage, type Photo as PhotoT } from "@/lib/media";
+import { media, type Photo as PhotoT } from "@/lib/media";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site, whatsappLink, whatsappMessage } from "@/lib/site";
 
@@ -60,12 +60,11 @@ function ProductSheet({ p, num, page, photos }: { p: Product; num: string; page:
         <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-silver-200">{p.lead}</p>
       </div>
 
-      <div className="mt-6 grid h-[240px] grid-cols-3 grid-rows-2 gap-2 px-8 sm:h-[280px] sm:px-12">
-        {photos.map((ph, i) => (
-          <Photo key={ph.src} photo={ph} priority className={`h-full rounded-md ${i === 0 ? "col-span-2 row-span-2" : ""}`} sizes="460px" />
+      <div className="mt-6 grid grid-cols-3 gap-2 px-8 sm:px-12">
+        {photos.map((ph) => (
+          <Photo key={ph.src} photo={ph} priority className="aspect-[4/5] rounded-md" sizes="300px" />
         ))}
       </div>
-      <p className="mt-2 px-8 text-[10px] uppercase tracking-wider text-silver-500 sm:px-12">Digital mockups of sample designs</p>
 
       <div className="mt-6 grid gap-x-8 gap-y-5 px-8 pb-6 sm:grid-cols-2 sm:px-12">
         <p className="text-[12.5px] leading-relaxed text-silver-300 sm:col-span-2">{p.intro[0]}</p>
@@ -112,7 +111,7 @@ export default async function Catalogue() {
       <div className="container grid gap-10 print:block print:max-w-none print:p-0">
         {/* 1 · Cover */}
         <Sheet page={1} total={TOTAL} label="Cover" footer={false} className="isolate">
-          <Photo photo={media.production.lineAlt} priority className="!absolute inset-0 -z-20" sizes="794px" position="50% 40%" />
+          <Photo fit="cover" photo={media.production.lineAlt} priority className="!absolute inset-0 -z-20" sizes="794px" position="50% 40%" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/60 to-ink" />
           <div className="flex flex-1 flex-col px-8 py-10 sm:px-14 sm:py-14">
             <LogoImage className="h-28 w-auto self-start sm:h-32" priority />
@@ -143,7 +142,7 @@ export default async function Catalogue() {
                 <p>We offer embroidered, sublimation and woven patches with customizable designs, sizes, shapes, colours, borders and backing options.</p>
                 <p>We support wholesale orders, bulk production, OEM and private-label requirements for customers worldwide.</p>
               </div>
-              <Photo photo={media.production.head} priority className="aspect-square rounded-md sm:col-span-2" sizes="300px" position="50% 60%" />
+              <Photo fit="cover" photo={media.production.head} priority className="aspect-square rounded-md sm:col-span-2" sizes="300px" position="50% 60%" />
             </div>
           </div>
           <div className="mx-8 mt-6 grid grid-cols-2 border-y border-white/10 sm:mx-12 sm:grid-cols-4">
@@ -161,16 +160,16 @@ export default async function Catalogue() {
             <Spec title="Who we serve" items={["Clothing & fashion brands", "Uniform & workwear suppliers", "Sports teams & clubs", "Promotional product companies", "Wholesale distributors", "E-commerce businesses"]} />
           </div>
           <div className="mt-auto grid grid-cols-3 gap-2 px-8 pb-6 sm:px-12">
-            {[media.production.line, media.close.satin, media.bulk.three].map((ph) => (
-              <Photo key={ph.src} photo={ph} priority className="aspect-[16/9] rounded-md" sizes="260px" />
+            {[media.factory.floor, media.work.spreadFlags, media.factory.trimming].map((ph) => (
+              <Photo key={ph.src} fit="cover" photo={ph} priority className="aspect-[16/9] rounded-md" sizes="260px" />
             ))}
           </div>
         </Sheet>
 
         {/* 3–5 · Products */}
-        <ProductSheet p={emb} num="01" page={3} photos={[media.close.star, media.patch.activon, media.patch.mountain]} />
-        <ProductSheet p={getProduct("sublimation")} num="02" page={4} photos={[media.close.sublimation, media.patch.sportsub, media.patch.sunset]} />
-        <ProductSheet p={getProduct("woven")} num="03" page={5} photos={[media.close.woven, media.patch.wovenlabel, media.patch.wovencrest]} />
+        <ProductSheet p={emb} num="01" page={3} photos={[media.work.liberty, media.work.chief, media.work.spreadFlags]} />
+        <ProductSheet p={getProduct("sublimation")} num="02" page={4} photos={[media.work.tailgate, media.work.eventBox, media.factory.trimming]} />
+        <ProductSheet p={getProduct("woven")} num="03" page={5} photos={[media.production.lineWide, media.factory.heads, media.production.line]} />
 
         {/* 6 · Customization */}
         <Sheet page={6} total={TOTAL} label="Customization options">
@@ -185,7 +184,7 @@ export default async function Catalogue() {
               {shapes.map((s) => (
                 <div key={s.key} className="text-center">
                   <div className="rounded-md bg-ink-800 p-3">
-                    <Image src={shapeImage("embroidered", s.key)} alt={`${s.name} patch`} width={480} height={480} sizes="120px" priority className="w-full" />
+                    <ShapeIcon shape={s.key} title={`${s.name} patch`} className="w-full" />
                   </div>
                   <p className="mt-2 text-[10.5px] text-silver-300">{s.name}</p>
                 </div>

@@ -46,22 +46,31 @@ Production mode (faster, what visitors get): `npm run build` then `npm start`.
 
 ## Quote form
 
-- Fields per the brief, incl. file upload (JPG, JPEG, PNG, PDF, AI, EPS, SVG – 15 MB max).
-- Live patch preview that reacts to type + shape.
+- Fields per the brief, incl. file upload (JPG, JPEG, PNG, PDF, AI, EPS, SVG – 4 MB max, because
+  Vercel rejects larger requests; bigger JPG/PNG photos are resized in the browser). The contact form takes the
+  same patch details as optional fields.
+- Live summary with an outline of the chosen shape.
 - Emails the inquiry (with attachment) to `INQUIRY_TO` and sends the customer a confirmation.
 - Saves every inquiry to `data/inquiries.json` (+ `data/uploads/`) – view, filter, update status,
   download designs and export CSV at `/admin/`.
 - Spam protection: honeypot field, minimum fill time, per-IP rate limit.
 
 **Email setup (Gmail):** turn on 2-Step Verification for activonembroidery@gmail.com, create an
-App Password, and put it in `SMTP_PASS`. Without SMTP the form still works and saves to the dashboard.
+App Password, and put it in `SMTP_PASS`. **On Vercel this is required:** without it the forms cannot deliver, so
+visitors see an error with a button that sends their details on WhatsApp instead. On a host with a permanent disk,
+inquiries are still saved to the dashboard without SMTP.
+
+## Ordering information (MOQ, samples, lead time)
+
+Fill in `terms` at the top of `src/lib/business.ts` once the figures are confirmed; the cards update automatically.
 
 ## Things you need to supply
 
-1. **WhatsApp** – already set to +92 309 1190715 (floating button, contact page, footer). To change it,
-   set `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only) and `NEXT_PUBLIC_WHATSAPP_DISPLAY` in `.env.local`.
-2. **Social links** → `NEXT_PUBLIC_*_URL` (icons appear automatically).
-3. **Real product photos** of your own or customer-approved designs, to replace the mockups over time. See "Media" below.
+1. **WhatsApp** – set to +92 344 3867900. To change it, edit `whatsapp` and `whatsappDisplay` in `src/lib/site.ts`,
+   then regenerate the catalogue PDF (see "Catalogue").
+2. **Social links** – Instagram, Facebook and TikTok are set in `src/lib/site.ts`; add LinkedIn or YouTube there.
+3. **Photos still missing:** woven patches, and close-ups of iron-on, sew-on and Velcro backing. Woven pages use factory
+   pictures and the backing cards use icons until they are supplied. See "Media" below.
 4. **Genuine customer reviews** (with permission) → `src/lib/testimonials.ts`. None are invented.
 5. **Domain** → `NEXT_PUBLIC_SITE_URL`.
 6. **Google** → `NEXT_PUBLIC_GA_ID` (Analytics 4) and `GOOGLE_SITE_VERIFICATION` (Search Console),
@@ -69,13 +78,12 @@ App Password, and put it in `SMTP_PASS`. Without SMTP the form still works and s
 
 ## Media
 
-- **Hero video:** `public/media/hero-production-1080.mp4` (~8 MB, desktops/tablets) and
-  `hero-production-720.mp4` (~4 MB, phones) – the browser picks the right one. Encoded from the
-  45 MB original, no audio. Poster/fallback image: `public/media/photos/hero-poster.webp`. The video
-  autoplays muted and looped; on reduced-motion or data-saver devices the poster is shown instead.
-- **Patch pictures** (`patch-*`, `close-*`, `bulk-stack-*`, `backing-*` in `public/media/photos/`, and
-  `public/media/shapes/`) are digital mockups of original sample designs – no third-party logos.
-  **Machine pictures** (`production-*`) are real stills from the factory video.
+- **Hero video:** a seamless 6.7-second blend of the machine and hand-trimming clips, no audio.
+  `public/media/hero-landscape.mp4` (~3.7 MB, wide screens) and `hero-portrait.mp4` (~2 MB, phones and upright tablets).
+  The `.webp` beside each is its first frame, also shown on reduced-motion or data-saver devices.
+- **Photos** are all real: `work-*` (product photos from the client, shown whole rather than cropped, see `contain` in
+  `src/lib/media.ts`), `factory-*` and `production-*` (stills from the factory videos). Patch shapes are drawn in
+  `src/components/ShapeIcon.tsx`.
 - **To add or replace a picture:** save it as WebP in `public/media/photos/` (about 1500 x 1200 px), run
   `python scripts/make-image-sizes.py` (makes the smaller copies the site needs), then register it in
   `src/lib/media.ts`. Replacing a file with the same name needs only the script.
@@ -134,7 +142,7 @@ Champagne Gold `#D4AF72` (accent; use `#7F6033` for gold text on light backgroun
 
 ## WhatsApp
 
-Number: +92 309 1190715 (`NEXT_PUBLIC_WHATSAPP_NUMBER` / `NEXT_PUBLIC_WHATSAPP_DISPLAY` to change).
+Number: +92 344 3867900 (change it in `src/lib/site.ts`).
 Every WhatsApp link opens with a pre-filled message stating it comes from the Activon Embroidery
 website and which page, e.g.:
 
@@ -169,8 +177,6 @@ trailing-slash URLs as requested. Keyword & hashtag plan: `SEO-KEYWORDS-AND-HASH
 | Name | Value |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | your live address, e.g. `https://www.activonembroidery.com` (or the `*.vercel.app` URL at first) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | `923091190715` |
-| `NEXT_PUBLIC_WHATSAPP_DISPLAY` | `+92 309 1190715` |
 | `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `465` |
 | `SMTP_USER` | `activonembroidery@gmail.com` |
 | `SMTP_PASS` | your Gmail **App Password** (not your normal password) |

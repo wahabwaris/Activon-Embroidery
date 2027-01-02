@@ -4,14 +4,17 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { WholeImage } from "./Photo";
 import { galleryFilters, galleryItems, type GalleryFilter, type GalleryItem } from "@/lib/gallery";
 
 function Visual({ item, large }: { item: GalleryItem; large?: boolean }) {
-  return <Image src={item.src} alt={item.alt} fill sizes={large ? "90vw" : "(max-width:768px) 50vw, 25vw"} className={large ? "object-contain" : "object-cover"} />;
+  if (large) return <Image src={item.src} alt={item.alt} fill sizes="90vw" className="object-contain" />;
+  const sizes = "(max-width:768px) 50vw, 25vw";
+  return item.contain ? <WholeImage src={item.src} alt={item.alt} sizes={sizes} /> : <Image src={item.src} alt={item.alt} fill sizes={sizes} className="object-cover" />;
 }
 
-export default function Gallery({ withFilters = true, limit }: { withFilters?: boolean; limit?: number }) {
-  const [filter, setFilter] = useState<GalleryFilter | "all">("all");
+export default function Gallery({ withFilters = true, limit, only }: { withFilters?: boolean; limit?: number; /** Show just one category. */ only?: GalleryFilter }) {
+  const [filter, setFilter] = useState<GalleryFilter | "all">(only ?? "all");
   const [index, setIndex] = useState<number | null>(null);
 
   const items = useMemo(() => {
@@ -60,7 +63,7 @@ export default function Gallery({ withFilters = true, limit }: { withFilters?: b
         </div>
       )}
 
-      <motion.ul layout className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <motion.ul layout className={`grid grid-cols-2 gap-4 ${items.length < 3 ? "max-w-3xl" : "md:grid-cols-3 lg:grid-cols-4"}`}>
         <AnimatePresence mode="popLayout">
           {items.map((item, i) => (
             <motion.li
@@ -69,18 +72,18 @@ export default function Gallery({ withFilters = true, limit }: { withFilters?: b
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.5, delay: Math.min(i, 12) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: Math.min(i, 8) * 0.06, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                className="group relative block aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ink-700 to-ink-900 text-left"
+                className="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ink-700 to-ink-900 text-left"
                 aria-label={`View larger: ${item.title}`}
               >
-                <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-110`}>
+                <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-[1.03]`}>
                   <Visual item={item} />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink via-ink/70 to-transparent p-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink via-ink/70 to-transparent p-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <p className="text-sm font-semibold text-white">{item.title}</p>
                 </div>
                 <Maximize2 className="absolute right-4 top-4 h-4 w-4 text-white opacity-0 transition group-hover:opacity-100" />

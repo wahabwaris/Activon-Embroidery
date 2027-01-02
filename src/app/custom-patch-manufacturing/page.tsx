@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import Link from "next/link";
 import { ArrowRight, Boxes, Brush, Layers, Palette, Ruler, ShieldCheck, Tag } from "lucide-react";
+import BusinessInfo from "@/components/BusinessInfo";
 import PageHero from "@/components/PageHero";
 import { slides } from "@/lib/media";
 import SectionHeading from "@/components/SectionHeading";
@@ -94,6 +95,8 @@ export default function CustomManufacturing() {
           </div>
         </div>
       </section>
+
+      <BusinessInfo />
 
       <CtaBanner title="Start your custom patch project" primary={{ label: "Start Your Project", href: "/get-a-quote/" }} />
     </>

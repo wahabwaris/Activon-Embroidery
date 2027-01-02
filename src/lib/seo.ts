@@ -66,7 +66,7 @@ export function organizationJsonLd() {
     slogan: site.tagline,
     url: site.url,
     email: site.email,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/brand/activon-mark-512.png`,
     description: site.description,
     ...(sameAs.length ? { sameAs } : {}),
     contactPoint: [

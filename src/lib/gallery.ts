@@ -28,39 +28,38 @@ export type GalleryItem = {
   alt: string;
   tags: GalleryFilter[];
   src: string;
+  contain?: boolean;
 };
 
-const ph = (id: string, photo: Photo, title: string, tags: GalleryFilter[]): GalleryItem => ({ id, title, alt: photo.alt, tags, src: photo.src });
+const ph = (id: string, photo: Photo, title: string, tags: GalleryFilter[]): GalleryItem => ({ id, title, alt: photo.alt, tags, src: photo.src, contain: photo.contain });
 
 /**
  * Add more pictures by dropping files into /public/media/photos/ and adding them
  * to src/lib/media.ts – then list them here with the right tags.
  */
-const { production: prod, patch, close, bulk, backing } = media;
+const { production: prod, factory, work } = media;
 export const galleryItems: GalleryItem[] = [
-  ph("p1", patch.mountain, "Embroidered scene patch", ["embroidered", "finished"]),
-  ph("p2", patch.sunset, "Full-colour sublimation patch", ["sublimation", "finished"]),
-  ph("p3", prod.line, "Multi-head embroidery production", ["production"]),
-  ph("p4", patch.wovencrest, "Fine-detail woven badge", ["woven", "finished"]),
-  ph("p5", bulk.three, "Bulk stacks by design", ["finished"]),
-  ph("p6", patch.shield, "Embroidered team shield", ["embroidered", "finished"]),
-  ph("p7", close.satin, "Satin stitch & merrowed border", ["embroidered"]),
-  ph("p8", patch.sportsub, "Sublimation team patch", ["sublimation", "finished"]),
-  ph("p9", patch.activon, "Black & gold embroidery", ["embroidered", "finished"]),
-  ph("p10", prod.head, "Stitching in the hoop", ["production"]),
-  ph("p11", patch.wovenlabel, "Woven brand label", ["woven", "finished"]),
-  ph("p12", patch.anchor, "Embroidered crew badge", ["embroidered", "finished"]),
-  ph("p13", backing["iron-on"], "Iron-on backing", ["iron-on", "embroidered"]),
-  ph("p14", backing["sew-on"], "Sew-on backing", ["sew-on", "embroidered"]),
-  ph("p15", backing.velcro, "Velcro backing", ["velcro", "embroidered"]),
-  ph("p16", close.star, "Raised satin star", ["embroidered"]),
-  ph("p17", close.sublimation, "Printed colour close-up", ["sublimation"]),
-  ph("p18", prod.headAlt, "Needle bar & thread tension", ["production"]),
-  ph("p19", patch.hexbolt, "Hexagon patch", ["embroidered", "finished"]),
-  ph("p20", close.woven, "Woven small lettering", ["woven"]),
-  ph("p21", bulk.two, "Mixed bulk order", ["finished"]),
-  ph("p22", patch.rectlogo, "Raised satin lettering", ["embroidered", "finished"]),
-  ph("p23", close.fill, "Layered fill stitching", ["embroidered"]),
-  ph("p24", prod.hoop, "Embroidery head at work", ["production"]),
-  ph("p25", bulk.one, "One design, full run", ["finished"]),
+  ph("w1", work.liberty, "Die-cut statue patch", ["embroidered", "finished"]),
+  ph("w2", work.chief, "Detailed portrait patch", ["embroidered", "finished"]),
+  ph("w3", work.texas, "Veteran organisation patch", ["embroidered", "finished"]),
+  ph("w4", work.tailgate, "Full-colour printed patch", ["sublimation", "finished"]),
+  ph("w5", work.eventBox, "Event patches, packed", ["sublimation", "finished"]),
+  ph("w6", work.eagle, "Moulded 3D eagle badge", ["finished"]),
+  ph("w7", work.spreadFlags, "Mixed embroidery run", ["embroidered", "finished"]),
+  ph("w8", work.spreadCampus, "Bulk batch by design", ["embroidered", "finished"]),
+  ph("w9", work.bull, "Shield crest patch", ["embroidered", "finished"]),
+  ph("w10", work.baseball, "Baseball club patch", ["embroidered", "finished"]),
+  ph("w11", work.campusBlue, "University crest patch", ["embroidered", "finished"]),
+  ph("w12", work.campusRed, "University patch, rope border", ["embroidered", "finished"]),
+  ph("w13", work.cannon, "Football crest patch", ["embroidered", "finished"]),
+  ph("w14", work.skater, "Hockey patch", ["embroidered", "finished"]),
+  ph("w15", work.spreadCrests, "Crest patches, bulk run", ["embroidered", "finished"]),
+  ph("p1", factory.hoops, "Stitching in the hoop", ["production"]),
+  ph("p2", factory.trimming, "Cutting patches by hand", ["production"]),
+  ph("p3", factory.floor, "Multi-head production line", ["production"]),
+  ph("p4", factory.heads, "Heads working side by side", ["production"]),
+  ph("p5", prod.head, "Embroidery head close-up", ["production"]),
+  ph("p6", prod.headAlt, "Needle bar & thread tension", ["production"]),
+  ph("p7", prod.line, "Machines in a bulk run", ["production"]),
+  ph("p8", prod.hoop, "Embroidery head at work", ["production"]),
 ];

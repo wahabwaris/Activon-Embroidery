@@ -8,7 +8,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { CtaBanner, ProcessSteps } from "@/components/sections";
 import { pageMetadata } from "@/lib/seo";
-import { media, slides } from "@/lib/media";
+import { filled, media, slides } from "@/lib/media";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services – Custom Patch Manufacturing, OEM & Export",
@@ -19,12 +19,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const services = [
-  { icon: Factory, title: "Custom Patch Manufacturing", text: "Embroidered, sublimation and woven patches made to your design, size, shape, colours, border and backing.", href: "/custom-patch-manufacturing/", photo: media.production.lineAlt },
-  { icon: Handshake, title: "OEM & Private Label", text: "Patches produced for your brand, with your packaging requirements, for resale or your own products.", href: "/oem-private-label/", photo: media.bulk.two },
-  { icon: PenTool, title: "Artwork & Digitizing", text: "Your logo or sketch prepared for production, with a digital proof for approval before stitching begins.", href: "/get-a-quote/", photo: media.patch.rectlogo },
-  { icon: Boxes, title: "Wholesale & Bulk Production", text: "Volume production and repeat orders for distributors, uniform suppliers and brands.", href: "/get-a-quote/", photo: media.bulk.three },
-  { icon: Package, title: "Quality Inspection & Packing", text: "Patches checked for colour, stitching, edges and backing, then packed to your requirements.", href: "/custom-patch-manufacturing/", photo: media.close.satin },
-  { icon: Plane, title: "International Shipping", text: "Orders shipped worldwide – shipping method and cost confirmed in your quotation.", href: "/global-presence/", photo: media.bulk.one },
+  { icon: Factory, title: "Custom Patch Manufacturing", text: "Embroidered, sublimation and woven patches made to your design, size, shape, colours, border and backing.", href: "/custom-patch-manufacturing/", photo: media.factory.floor },
+  { icon: Handshake, title: "OEM & Private Label", text: "Patches produced for your brand, with your packaging requirements, for resale or your own products.", href: "/oem-private-label/", photo: filled(media.work.spreadFlags) },
+  { icon: PenTool, title: "Artwork & Digitizing", text: "Your logo or sketch prepared for production, with a digital proof for approval before stitching begins.", href: "/get-a-quote/", photo: media.production.headAlt },
+  { icon: Boxes, title: "Wholesale & Bulk Production", text: "Volume production and repeat orders for distributors, uniform suppliers and brands.", href: "/get-a-quote/", photo: filled(media.work.spreadCampus) },
+  { icon: Package, title: "Quality Inspection & Packing", text: "Patches checked for colour, stitching, edges and backing, then packed to your requirements.", href: "/custom-patch-manufacturing/", photo: media.factory.trimming },
+  { icon: Plane, title: "International Shipping", text: "Orders shipped worldwide – shipping method and cost confirmed in your quotation.", href: "/global-presence/", photo: filled(media.work.eventBox) },
 ];
 
 export default function Services() {

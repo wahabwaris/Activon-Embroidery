@@ -3,15 +3,16 @@ export const site = {
   tagline: "Your Design. Our Craft.",
   email: "activonembroidery@gmail.com",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.activonembroidery.com").replace(/\/$/, ""),
-  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923091190715").replace(/\D/g, ""),
-  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || "+92 309 1190715",
+  // Set here only (no environment variable), so an old value saved on the host cannot override it.
+  whatsapp: "923443867900",
+  whatsappDisplay: "+92 344 3867900",
   description:
     "Activon Embroidery is a custom patch manufacturer and supplier of embroidered, sublimation and woven patches with iron-on, sew-on and Velcro backing. Wholesale, bulk, OEM and private-label orders shipped worldwide.",
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/activon_embroidery/",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/profile.php?id=61598352270696",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
-    tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
+    tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@activon_embroidery",
     youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || "",
   },
 };

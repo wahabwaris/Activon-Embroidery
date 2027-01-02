@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { WholeImage } from "./Photo";
 import type { Photo } from "@/lib/media";
 
 /** Time each photo stays on screen before the next one fades in. */
@@ -61,7 +62,8 @@ export default function PhotoSlideshow({
 
   return (
     <div ref={ref} data-img={className.includes("!absolute") ? "bg" : "reveal"} className={`relative isolate overflow-hidden bg-ink-700 ${className}`} role="group" aria-roledescription="slideshow" aria-label={caption || photos[index]?.alt}>
-      <div data-img-inner className="absolute inset-0">
+      {/* The parallax zoom (data-img-inner) would crop pictures that must stay whole. */}
+      <div data-img-inner={photos.some((p) => p.contain) ? undefined : true} className="absolute inset-0">
       {photos.map((ph, i) => {
         const active = i === index;
         const first = start % photos.length;
@@ -73,6 +75,9 @@ export default function PhotoSlideshow({
             className="absolute inset-0 transition-opacity duration-500 ease-out"
             style={{ opacity: active ? 1 : 0, zIndex: active ? 1 : 0 }}
           >
+            {ph.contain ? (
+              <WholeImage src={ph.src} alt={active ? ph.alt : ""} sizes={sizes} priority={priority && i === index} />
+            ) : (
             <Image
               src={ph.src}
               alt={active ? ph.alt : ""}
@@ -86,6 +91,7 @@ export default function PhotoSlideshow({
                 transition: `transform ${interval + 600}ms linear`,
               }}
             />
+            )}
           </div>
         );
       })}

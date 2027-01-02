@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight, FileCheck, MessageSquare, Package, Plane, Sca
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
 import SectionHeading from "@/components/SectionHeading";
+import BusinessInfo from "@/components/BusinessInfo";
+import ConnectSection from "@/components/ConnectSection";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
@@ -14,7 +16,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { BackingOptions, CheckList, CtaBanner, ProductCards, Testimonials, WhyChoose } from "@/components/sections";
 import { pageMetadata, faqJsonLd } from "@/lib/seo";
 import { seoKeywords } from "@/lib/catalog";
-import { media, slides } from "@/lib/media";
+import { filled, media, slides } from "@/lib/media";
 import { industries } from "@/lib/industries";
 
 export const metadata: Metadata = {
@@ -108,8 +110,10 @@ export default function Home() {
         </div>
       </section>
 
+      <BusinessInfo />
+
       {/* Production */}
-      <section className="section relative overflow-hidden">
+      <section className="section relative overflow-hidden border-t border-white/10 bg-ink-900">
         <div className="container grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -141,7 +145,7 @@ export default function Home() {
       </section>
 
       {/* Backing */}
-      <section className="section border-t border-white/10 bg-ink-900">
+      <section className="section border-t border-white/10">
         <div className="container">
           <SectionHeading
             eyebrow="Backing Options"
@@ -202,7 +206,7 @@ export default function Home() {
 
       {/* Global / export */}
       <section className="relative isolate overflow-hidden py-24 md:py-32">
-        <Photo photo={media.bulk.three} className="!absolute inset-0 -z-20" sizes="100vw" />
+        <Photo photo={filled(media.work.spreadCampus)} className="!absolute inset-0 -z-20" sizes="100vw" />
         <div className="absolute inset-0 -z-10 bg-ink/85" />
         <div className="container grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
@@ -247,8 +251,8 @@ export default function Home() {
           <Reveal>
             <div className="grid grid-cols-5 gap-4">
               <PhotoSlideshow photos={slides.bulk} className="col-span-5 aspect-[16/7] rounded-xl" sizes="(max-width:1024px) 90vw, 45vw" />
-              <Photo photo={media.patch.shield} className="col-span-2 aspect-square rounded-xl" sizes="20vw" />
-              <Photo photo={media.patch.wovenlabel} className="col-span-3 aspect-[3/2] rounded-xl" sizes="25vw" />
+              <Photo photo={media.work.chief} className="col-span-2 aspect-square rounded-xl" sizes="20vw" />
+              <Photo photo={media.work.tailgate} className="col-span-3 aspect-[3/2] rounded-xl" sizes="25vw" />
             </div>
           </Reveal>
         </div>
@@ -289,6 +293,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ConnectSection />
 
       <CtaBanner />
     </>

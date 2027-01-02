@@ -34,7 +34,7 @@ export async function sendInquiryEmails(opts: {
   const t = transport();
   if (!t) {
     console.warn("[mailer] SMTP not configured – inquiry saved to dashboard only.");
-    return { sent: false };
+    return { sent: false, confirmed: false };
   }
   const to = process.env.INQUIRY_TO || site.email;
   const from = `"${site.name}" <${process.env.SMTP_USER}>`;
@@ -49,7 +49,8 @@ export async function sendInquiryEmails(opts: {
     attachments: opts.attachment ? [opts.attachment] : undefined,
   });
 
-  await t.sendMail({
+  // The inquiry has reached the business; a failed confirmation must not look like a failed inquiry.
+  const confirmed = await t.sendMail({
     from,
     to: opts.customerEmail,
     replyTo: to,
@@ -61,6 +62,9 @@ export async function sendInquiryEmails(opts: {
 <p style="margin-top:24px">Questions? Simply reply to this email or write to <a href="mailto:${site.email}">${site.email}</a>.</p>
 <p>— ${site.name}</p>`
     ),
+  }).then(() => true, (err) => {
+    console.error("[mailer] confirmation email failed", err);
+    return false;
   });
-  return { sent: true };
+  return { sent: true, confirmed };
 }

@@ -23,6 +23,24 @@ const icons: Record<string, { label: string; path: string }> = {
   },
 };
 
+export function SocialGlyph({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <path d={icons[name].path} />
+    </svg>
+  );
+}
+
+/** Official profiles that have a link, with a readable handle (@name when the link contains one). */
+export function socialProfiles() {
+  return Object.entries(site.social)
+    .filter(([, url]) => url)
+    .map(([key, url]) => {
+      const name = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
+      return { key, url, label: icons[key].label, handle: !name || name.includes(".php") ? site.name : `@${name.replace(/^@/, "")}` };
+    });
+}
+
 export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
@@ -32,22 +50,21 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 }
 
 export default function SocialIcons({ className = "" }: { className?: string }) {
-  const entries = Object.entries(site.social).filter(([, url]) => url);
+  const entries = socialProfiles();
   if (!entries.length) return null;
   return (
     <ul className={`flex gap-2 ${className}`}>
-      {entries.map(([key, url]) => (
+      {entries.map(({ key, url, label }) => (
         <li key={key}>
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={icons[key].label}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-silver-300 transition hover:border-brand hover:bg-brand hover:text-ink"
+            aria-label={`${site.name} on ${label}`}
+            title={label}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-silver-300 transition hover:border-brand hover:bg-brand hover:text-ink"
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-              <path d={icons[key].path} />
-            </svg>
+            <SocialGlyph name={key} />
           </a>
         </li>
       ))}

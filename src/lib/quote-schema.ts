@@ -1,6 +1,7 @@
 import { activeProducts, backings, shapes } from "./catalog";
 
-export const MAX_FILE_MB = 15;
+/** Vercel rejects requests over 4.5 MB, so keep this at 4 while the site is hosted there. */
+export const MAX_FILE_MB = 4;
 export const ALLOWED_EXT = ["jpg", "jpeg", "png", "pdf", "ai", "eps", "svg"];
 
 export const productOptions = activeProducts.map((p) => ({ value: p.key, label: p.name }));
