@@ -69,8 +69,7 @@ Fill in `terms` at the top of `src/lib/business.ts` once the figures are confirm
 1. **WhatsApp** – set to +92 344 3867900. To change it, edit `whatsapp` and `whatsappDisplay` in `src/lib/site.ts`,
    then regenerate the catalogue PDF (see "Catalogue").
 2. **Social links** – Instagram, Facebook and TikTok are set in `src/lib/site.ts`; add LinkedIn or YouTube there.
-3. **Photos still missing:** woven patches, and close-ups of iron-on, sew-on and Velcro backing. Woven pages use factory
-   pictures and the backing cards use icons until they are supplied. See "Media" below.
+3. **Photos still missing:** close-ups of iron-on, sew-on and Velcro backing (the cards use icons). See "Media" below.
 4. **Genuine customer reviews** (with permission) → `src/lib/testimonials.ts`. None are invented.
 5. **Domain** → connect it in Vercel; the site address follows automatically.
 6. **Google** → `NEXT_PUBLIC_GA_ID` (Analytics 4) and `GOOGLE_SITE_VERIFICATION` (Search Console),

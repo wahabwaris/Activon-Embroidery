@@ -35,7 +35,7 @@ export const media = {
   work: {
     liberty: work("liberty", "Die-cut embroidered Statue of Liberty patch on a flag background, held in a hand"),
     chief: work("chief", "Round embroidered patch of a chief in a feather headdress with a white border"),
-    texas: work("texas", "Round embroidered veteran patches with a Texas map and raised lettering", 736, 736),
+    texas: work("texas", "Round veteran patches with a Texas map, red ring and yellow border", 736, 736),
     eagle: work("eagle", "Round moulded 3D eagle badge with a chain border, held in a hand", 736, 919),
     tailgate: work("tailgate", "Full-colour printed patches with yellow merrowed borders, laid on grass", 736, 552),
     eventBox: work("event-box", "Box packed with stacks of custom-shaped printed event patches", 736, 981),
@@ -45,6 +45,16 @@ export const media = {
     campusRed: work("campus-red", "Round embroidered university patch in red and silver with a rope border"),
     cannon: work("cannon", "Embroidered football crest patch in red, blue and gold, held in a hand"),
     skater: work("skater", "Round embroidered hockey patch in green and navy, held in a hand"),
+    // Woven category
+    timberframe: work("timberframe", "Woven shield patch with a pine forest, red name banner and black merrowed border, held in a hand", 736, 929),
+    alliance: work("alliance", "Rectangular black patch with white script lettering and a yellow border, in front of a bulk order", 736, 890),
+    detailRound: work("detail-round", "Round woven patch with grey and blue lettering and a black merrowed border", 735, 835),
+    cattle: work("cattle", "White woven patch with a detailed bull illustration, small lettering and a black border", 736, 981),
+    storageRound: work("storage-round", "Round black woven patch with bold white and red lettering and a gold ring", 736, 757),
+    metalArch: work("metal-arch", "Arched white patch with a company logo, fine lettering and a black border", 736, 981),
+    rods: work("rods", "Black trapezoid patch with white lettering, crossed skis and a white border", 736, 981),
+    // Sublimation category
+    skullEvent: work("skull-event", "Round sublimation event patch with a shaded skull, a chain ring and a white merrowed border", 736, 736),
     spreadFlags: work("spread-flags", "Table covered with many designs of finished embroidered patches"),
     spreadCampus: work("spread-campus", "Large batch of finished embroidered patches sorted by design"),
     spreadCrests: work("spread-crests", "Rows of finished embroidered crest patches from several bulk runs"),
@@ -68,10 +78,9 @@ export const slides = {
   production: [factory.hoops, production.head, factory.trimming, production.hoop, factory.floor, production.lineAlt],
   line: [factory.floor, production.line, production.lineWide, production.lineAlt],
   machines: [factory.heads, production.headAlt, factory.hoops, production.hoop],
-  embroidered: [w.liberty, w.chief, w.texas, w.campusBlue, w.baseball, w.campusRed],
-  sublimation: [w.tailgate, w.eventBox],
-  // No woven patch photographs supplied yet: factory pictures stand in until there are some.
-  woven: [production.lineWide, factory.heads, production.line],
-  patches: [w.chief, w.liberty, w.texas, w.eagle, w.tailgate],
+  embroidered: [w.liberty, w.chief, w.campusBlue, w.baseball, w.campusRed],
+  sublimation: [w.skullEvent, w.tailgate, w.eventBox, w.eagle, w.texas],
+  woven: [w.timberframe, w.detailRound, w.cattle, w.storageRound, w.metalArch, w.alliance, w.rods],
+  patches: [w.chief, w.timberframe, w.liberty, w.skullEvent, w.texas, w.eagle, w.tailgate],
   bulk: [filled(w.spreadFlags), filled(w.eventBox), filled(w.spreadCampus)],
 };

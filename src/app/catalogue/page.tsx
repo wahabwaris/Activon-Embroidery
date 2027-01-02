@@ -168,8 +168,8 @@ export default async function Catalogue() {
 
         {/* 3–5 · Products */}
         <ProductSheet p={emb} num="01" page={3} photos={[media.work.liberty, media.work.chief, media.work.spreadFlags]} />
-        <ProductSheet p={getProduct("sublimation")} num="02" page={4} photos={[media.work.tailgate, media.work.eventBox, media.factory.trimming]} />
-        <ProductSheet p={getProduct("woven")} num="03" page={5} photos={[media.production.lineWide, media.factory.heads, media.production.line]} />
+        <ProductSheet p={getProduct("sublimation")} num="02" page={4} photos={[media.work.skullEvent, media.work.tailgate, media.work.eventBox]} />
+        <ProductSheet p={getProduct("woven")} num="03" page={5} photos={[media.work.timberframe, media.work.detailRound, media.work.cattle]} />
 
         {/* 6 · Customization */}
         <Sheet page={6} total={TOTAL} label="Customization options">
